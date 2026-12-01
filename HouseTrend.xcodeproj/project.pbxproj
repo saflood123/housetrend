@@ -266,7 +266,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = HouseTrend/HouseTrend.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = D7XRDCU77D;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -284,6 +284,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HouseTrend/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HouseTrend;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Used by the Health add-on to scan activity screenshots and photos.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "The Health add-on reads your health data including steps, heart rate, HRV, VO2 max and weight to display your fitness trends.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "The Health add-on saves your weight to Apple Health so it stays in sync across all your devices and apps.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -318,7 +321,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = HouseTrend/HouseTrend.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = D7XRDCU77D;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -336,6 +339,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HouseTrend/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HouseTrend;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Used by the Health add-on to scan activity screenshots and photos.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "The Health add-on reads your health data including steps, heart rate, HRV, VO2 max and weight to display your fitness trends.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "The Health add-on saves your weight to Apple Health so it stays in sync across all your devices and apps.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

@@ -17,12 +17,11 @@ struct AppIconConceptView: View {
                     .stroke(Color(red: 0.06, green: 0.32, blue: 0.14), style: StrokeStyle(lineWidth: 6, lineCap: .round))
             }
             .frame(width: 560, height: 560)
-            .offset(x: -60, y: 70)
 
             MagnifyingGlassShape()
-                .stroke(Color(red: 0.05, green: 0.25, blue: 0.10), style: StrokeStyle(lineWidth: 46, lineCap: .round))
-                .frame(width: 420, height: 420)
-                .offset(x: 190, y: -170)
+                .stroke(Color(red: 0.05, green: 0.25, blue: 0.10), style: StrokeStyle(lineWidth: 40, lineCap: .round))
+                .frame(width: 360, height: 360)
+                .offset(x: 260, y: -260)
         }
         .frame(width: 1024, height: 1024)
     }

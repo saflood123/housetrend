@@ -7,39 +7,44 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 private enum AppTab: Hashable {
-    case overview, properties, tasks, maintenance, profile
+    case overview, properties, maintenance, profile
 }
 
 struct ContentView: View {
-    @Binding var selectedCategory: PropertyCategory
+    @Binding var selectedMode: AppMode
     @State private var showingAddProperty = false
     @State private var selectedTab = AppTab.overview
 
+    // Only the property-tracking modes show this view; the Health add-on has its own root.
+    private var selectedCategory: PropertyCategory {
+        selectedMode.propertyCategory ?? .residential
+    }
+
     var body: some View {
         TabView(selection: $selectedTab) {
-            DashboardView(selectedTab: $selectedTab, selectedCategory: $selectedCategory)
+            DashboardView(selectedTab: $selectedTab, selectedMode: $selectedMode)
                 .tabItem {
                     Label("Overview", systemImage: "square.grid.2x2.fill")
                 }
                 .tag(AppTab.overview)
 
-            PropertiesView(showingAddProperty: $showingAddProperty)
-                .tabItem {
-                    Label("Properties", systemImage: "building.2.fill")
-                }
-                .tag(AppTab.properties)
+            // Home (Residential) is kept deliberately simple — just Overview and
+            // Profile. Buy to let keeps Properties and Maintenance; the general
+            // "Tasks" board was dropped in favor of the standalone Tasks/Reminders
+            // module, reachable from the mode menu.
+            if selectedCategory == .buyToLet {
+                PropertiesView(showingAddProperty: $showingAddProperty)
+                    .tabItem {
+                        Label("Properties", systemImage: "building.2.fill")
+                    }
+                    .tag(AppTab.properties)
 
-            MaintenanceView(navigationTitle: "Maintenance", fixedGroup: "House Maintenance")
-                .tabItem {
-                    Label("Maintenance", systemImage: "wrench.and.screwdriver.fill")
-                }
-                .tag(AppTab.maintenance)
-
-            MaintenanceView()
-                .tabItem {
-                    Label("Tasks", systemImage: "checklist")
-                }
-                .tag(AppTab.tasks)
+                MaintenanceView(navigationTitle: "Maintenance", fixedGroup: "House Maintenance")
+                    .tabItem {
+                        Label("Maintenance", systemImage: "wrench.and.screwdriver.fill")
+                    }
+                    .tag(AppTab.maintenance)
+            }
 
             ProfileView()
                 .tabItem {
@@ -56,9 +61,13 @@ struct ContentView: View {
 
 private struct DashboardView: View {
     @Binding var selectedTab: AppTab
-    @Binding var selectedCategory: PropertyCategory
+    @Binding var selectedMode: AppMode
     @Query private var properties: [Property]
     @Query private var settingsList: [AppSettings]
+
+    private var selectedCategory: PropertyCategory {
+        selectedMode.propertyCategory ?? .residential
+    }
 
     private var filteredProperties: [Property] {
         properties.filter { $0.category == selectedCategory }
@@ -70,6 +79,12 @@ private struct DashboardView: View {
 
     private var profileName: String {
         settingsList.first?.companyName ?? "Your company"
+    }
+
+    // Home (Residential/Cashflow) shows a fixed "Home" title on Overview; Buy to let
+    // keeps showing the company name as it always has.
+    private var navTitle: String {
+        selectedCategory == .buyToLet ? profileName : "Home"
     }
 
     var body: some View {
@@ -104,21 +119,6 @@ private struct DashboardView: View {
                         .buttonStyle(.plain)
                     }
 
-                    if selectedCategory == .residential, let settings = settingsList.first {
-                        NavigationLink {
-                            RemindersListView(settings: settings)
-                        } label: {
-                            RemindersCard(settings: settings)
-                        }
-                        .buttonStyle(.plain)
-
-                        NavigationLink {
-                            DinnerPlannerView(settings: settings)
-                        } label: {
-                            DinnerPlannerCard(settings: settings)
-                        }
-                        .buttonStyle(.plain)
-                    }
 
                     if selectedCategory == .buyToLet {
                         LoanToValueCard(properties: filteredProperties)
@@ -131,17 +131,18 @@ private struct DashboardView: View {
                 .padding()
             }
             .background(Color.secondary.opacity(0.08))
-            .navigationTitle(profileName)
+            .navigationTitle(selectedCategory == .buyToLet ? "" : navTitle)
+            .navigationBarTitleDisplayMode(selectedCategory == .buyToLet ? .inline : .automatic)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Picker("Mode", selection: $selectedCategory) {
-                            Label("Residential", systemImage: "house.fill").tag(PropertyCategory.residential)
-                            Label("Buy to let", systemImage: "building.2.fill").tag(PropertyCategory.buyToLet)
-                        }
-                    } label: {
-                        Label(selectedCategory.rawValue, systemImage: "arrow.left.arrow.right.circle")
+                if selectedCategory == .buyToLet, let settings = settingsList.first {
+                    ToolbarItem(placement: .principal) {
+                        TextField("Company name", text: Bindable(settings).companyName)
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
                     }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    AppModeMenu()
                 }
             }
         }
@@ -377,6 +378,10 @@ private struct ProfileView: View {
         properties.filter { $0.category == selectedCategory }
     }
 
+    private var profileTitle: String {
+        accountManager.displayName ?? "Profile"
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -425,7 +430,7 @@ private struct ProfileView: View {
                     Text("Use a short label, such as “City flat” or “Family home”, to make properties easy to spot.")
                 }
             }
-            .navigationTitle("Profile")
+            .navigationTitle(profileTitle)
         }
     }
 }
@@ -4365,5 +4370,5 @@ private struct HomePropertyRow: View {
 }
 
 #Preview {
-    ContentView(selectedCategory: .constant(.residential))
+    ContentView(selectedMode: .constant(.residential))
 }

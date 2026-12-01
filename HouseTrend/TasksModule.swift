@@ -1,0 +1,542 @@
+import Combine
+import SwiftData
+import SwiftUI
+import UserNotifications
+
+// MARK: - Tasks add-on
+//
+// A standalone to-do list module, independent of the Health add-on (which used to
+// have its own task list) and of the Residential/Buy to let maintenance items. Reached
+// from the same mode picker / mode menu as the other add-ons.
+
+struct UserTask: Identifiable, Codable {
+    var id: UUID = UUID()
+    var title: String
+    var isCompleted: Bool = false
+    var createdAt: Date = Date()
+    /// When a countdown timer is running for this task. Optional, so decoding
+    /// older persisted tasks (saved before timers existed) defaults to nil.
+    var timerEndDate: Date? = nil
+    /// Free-form grouping label (e.g. "House Maintenance", a property address).
+    /// Optional so older persisted tasks (saved before categories existed)
+    /// decode with nil, which the UI treats as "Other".
+    var category: String? = nil
+}
+
+@MainActor
+final class TasksViewModel: ObservableObject {
+    @Published var tasks: [UserTask] = []
+    /// Reuses the app's existing `Reminder` model and `TaskNotificationScheduler`
+    /// (same weekly-recurring, per-weekday notification scheduling already used by
+    /// the Cashflow side's own Reminders feature), just persisted under this
+    /// module's own key instead of inside AppSettings.
+    @Published var reminders: [Reminder] = []
+
+    private let tasksKey = "standaloneTasks"
+    private let remindersKey = "standaloneReminders"
+    private let migratedFlagKey = "standaloneTasksMigratedFromHealthSync"
+
+    init() {
+        load()
+        migrateFromHealthSyncIfNeeded()
+    }
+
+    func load() {
+        if let data = UserDefaults.standard.data(forKey: tasksKey),
+           let decoded = try? JSONDecoder().decode([UserTask].self, from: data) {
+            tasks = decoded
+        }
+        if let data = UserDefaults.standard.data(forKey: remindersKey),
+           let decoded = try? JSONDecoder().decode([Reminder].self, from: data) {
+            reminders = decoded
+        }
+    }
+
+    /// One-time pickup of tasks left behind in UserDefaults under the Health add-on's
+    /// old per-user key ("tasks_<userId>") from before the Tasks module was split out
+    /// into its own standalone app mode.
+    private func migrateFromHealthSyncIfNeeded() {
+        guard !UserDefaults.standard.bool(forKey: migratedFlagKey) else { return }
+        let oldKeys = UserDefaults.standard.dictionaryRepresentation().keys.filter { $0.hasPrefix("tasks_") }
+        var merged = tasks
+        for key in oldKeys {
+            if let data = UserDefaults.standard.data(forKey: key),
+               let decoded = try? JSONDecoder().decode([UserTask].self, from: data) {
+                for task in decoded where !merged.contains(where: { $0.id == task.id }) {
+                    merged.append(task)
+                }
+            }
+        }
+        if merged.count != tasks.count {
+            tasks = merged
+            save()
+        }
+        UserDefaults.standard.set(true, forKey: migratedFlagKey)
+    }
+
+    private let migratedMaintenanceFlagKey = "standaloneTasksMigratedFromMaintenance"
+
+    /// One-time pickup of the Cashflow/Buy-to-let side's own SwiftData-backed "Tasks"
+    /// board (MaintenanceItem) into this simpler standalone list. Only the fields with
+    /// a direct equivalent make the trip — title (with property name folded in for
+    /// context), category (from MaintenanceItem.group), and completion state (done vs
+    /// not done). Priority and due date have no equivalent here and are dropped; the
+    /// originals are untouched, so nothing is lost from the Cashflow/Buy-to-let board.
+    func migrateFromMaintenanceIfNeeded(_ items: [MaintenanceItem]) {
+        guard !UserDefaults.standard.bool(forKey: migratedMaintenanceFlagKey) else {
+            backfillCategoriesFromMaintenance(items)
+            return
+        }
+        var merged = tasks
+        for item in items where !merged.contains(where: { $0.id == item.id }) {
+            let title = item.propertyName.isEmpty ? item.title : "\(item.title) — \(item.propertyName)"
+            merged.append(UserTask(id: item.id, title: title, isCompleted: item.status == .done, category: item.group))
+        }
+        if merged.count != tasks.count {
+            tasks = merged
+            save()
+        }
+        UserDefaults.standard.set(true, forKey: migratedMaintenanceFlagKey)
+    }
+
+    /// Fixes up tasks from an earlier version of the migration above (before this
+    /// module carried categories), by matching back to their source MaintenanceItem
+    /// via the shared id. Safe to call every launch — a no-op once backfilled.
+    private func backfillCategoriesFromMaintenance(_ items: [MaintenanceItem]) {
+        var changed = false
+        for item in items {
+            if let idx = tasks.firstIndex(where: { $0.id == item.id }), tasks[idx].category == nil {
+                tasks[idx].category = item.group
+                changed = true
+            }
+        }
+        if changed { save() }
+    }
+
+    // MARK: - Reminders
+
+    private let migratedRemindersFlagKey = "standaloneTasksMigratedReminders"
+
+    /// One-time pickup of the Cashflow side's existing AppSettings.reminders into
+    /// this module. The originals are left in place (untouched), so the Cashflow
+    /// dashboard's own Reminders card keeps working exactly as it did.
+    func migrateRemindersIfNeeded(_ existing: [Reminder]) {
+        guard !UserDefaults.standard.bool(forKey: migratedRemindersFlagKey) else { return }
+        var merged = reminders
+        for reminder in existing where !merged.contains(where: { $0.id == reminder.id }) {
+            merged.append(reminder)
+        }
+        if merged.count != reminders.count {
+            reminders = merged
+            saveReminders()
+            for reminder in reminders {
+                TaskNotificationScheduler.scheduleReminder(for: reminder)
+            }
+        }
+        UserDefaults.standard.set(true, forKey: migratedRemindersFlagKey)
+    }
+
+    func addReminder() {
+        reminders.append(Reminder())
+        saveReminders()
+    }
+
+    func updateReminder(_ reminder: Reminder) {
+        guard let idx = reminders.firstIndex(where: { $0.id == reminder.id }) else { return }
+        reminders[idx] = reminder
+        saveReminders()
+        TaskNotificationScheduler.scheduleReminder(for: reminder)
+    }
+
+    func deleteReminder(id: UUID) {
+        guard let reminder = reminders.first(where: { $0.id == id }) else { return }
+        TaskNotificationScheduler.cancelReminder(for: reminder)
+        reminders.removeAll { $0.id == id }
+        saveReminders()
+    }
+
+    private func saveReminders() {
+        if let data = try? JSONEncoder().encode(reminders) {
+            UserDefaults.standard.set(data, forKey: remindersKey)
+        }
+    }
+
+    func addTask(title: String, category: String? = nil) {
+        tasks.append(UserTask(title: title, category: category))
+        save()
+    }
+
+    func toggleTask(id: UUID) {
+        if let idx = tasks.firstIndex(where: { $0.id == id }) {
+            tasks[idx].isCompleted.toggle()
+            if tasks[idx].isCompleted {
+                cancelTimer(for: id)
+            } else {
+                save()
+            }
+        }
+    }
+
+    func deleteTask(id: UUID) {
+        cancelTimerNotification(for: id)
+        tasks.removeAll { $0.id == id }
+        save()
+    }
+
+    // MARK: - Timer
+
+    static func notificationIdentifier(for id: UUID) -> String { "task-timer-\(id.uuidString)" }
+
+    func startTimer(for id: UUID, minutes: Int) {
+        guard let idx = tasks.firstIndex(where: { $0.id == id }), minutes > 0 else { return }
+        let endDate = Date().addingTimeInterval(TimeInterval(minutes * 60))
+        tasks[idx].timerEndDate = endDate
+        save()
+
+        let task = tasks[idx]
+        let content = UNMutableNotificationContent()
+        content.title = "Timer done"
+        content.body = task.title
+        content.sound = .default
+
+        let identifier = Self.notificationIdentifier(for: id)
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(minutes * 60), repeats: false)
+        let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [identifier])
+        center.add(request)
+    }
+
+    /// Clears the timer locally but leaves any already-scheduled notification in
+    /// place (used when the timer runs out naturally and the user just dismisses it).
+    func clearTimer(for id: UUID) {
+        guard let idx = tasks.firstIndex(where: { $0.id == id }) else { return }
+        tasks[idx].timerEndDate = nil
+        save()
+    }
+
+    /// Stops a running timer early — clears it locally and cancels the pending notification.
+    func cancelTimer(for id: UUID) {
+        cancelTimerNotification(for: id)
+        clearTimer(for: id)
+    }
+
+    private func cancelTimerNotification(for id: UUID) {
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: [Self.notificationIdentifier(for: id)])
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(tasks) {
+            UserDefaults.standard.set(data, forKey: tasksKey)
+        }
+    }
+}
+
+struct TasksRootView: View {
+    @StateObject private var viewModel = TasksViewModel()
+    @Query private var maintenanceItems: [MaintenanceItem]
+    @Query private var settingsList: [AppSettings]
+    @State private var newTaskTitle = ""
+    @State private var newTaskCategory = ""
+    @State private var timerSheetTask: UserTask? = nil
+    @FocusState private var isTextFieldFocused: Bool
+
+    private static let uncategorizedLabel = "Other"
+    private static let weekdaySymbols = Calendar.current.shortWeekdaySymbols
+
+    private func categoryLabel(for task: UserTask) -> String {
+        let trimmed = task.category?.trimmingCharacters(in: .whitespaces) ?? ""
+        return trimmed.isEmpty ? Self.uncategorizedLabel : trimmed
+    }
+
+    private var categories: [String] {
+        let set = Set(viewModel.tasks.map(categoryLabel(for:)))
+        return set.sorted { lhs, rhs in
+            if lhs == Self.uncategorizedLabel { return false }
+            if rhs == Self.uncategorizedLabel { return true }
+            return lhs < rhs
+        }
+    }
+
+    private func tasks(in category: String) -> [UserTask] {
+        viewModel.tasks
+            .filter { categoryLabel(for: $0) == category }
+            .sorted { lhs, rhs in
+                if lhs.isCompleted != rhs.isCompleted { return !lhs.isCompleted }
+                return lhs.createdAt > rhs.createdAt
+            }
+    }
+
+    private func reminderBinding(at index: Int) -> Binding<Reminder> {
+        Binding(
+            get: { viewModel.reminders[index] },
+            set: { viewModel.updateReminder($0) }
+        )
+    }
+
+    private func toggleWeekday(_ weekday: Int, at index: Int) {
+        var reminder = viewModel.reminders[index]
+        if reminder.activeWeekdays.contains(weekday) {
+            reminder.activeWeekdays.remove(weekday)
+        } else {
+            reminder.activeWeekdays.insert(weekday)
+        }
+        viewModel.updateReminder(reminder)
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    HStack {
+                        TextField("Add a task...", text: $newTaskTitle)
+                            .textInputAutocapitalization(.sentences)
+                            .focused($isTextFieldFocused)
+                            .onSubmit { addTask() }
+                        Button { addTask() } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(.indigo)
+                        }
+                        .disabled(newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }
+                    TextField("Category (optional)", text: $newTaskCategory)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+
+                if viewModel.tasks.isEmpty {
+                    Section {
+                        VStack(spacing: 12) {
+                            Image(systemName: "checkmark.circle")
+                                .font(.system(size: 40))
+                                .foregroundStyle(.quaternary)
+                            Text("No tasks yet")
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
+                            Text("Type above to add your first task")
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 24)
+                    }
+                } else {
+                    ForEach(categories, id: \.self) { category in
+                        Section(category) {
+                            ForEach(tasks(in: category)) { task in
+                                taskRow(for: task)
+                            }
+                        }
+                    }
+                }
+
+                Section {
+                    if viewModel.reminders.isEmpty {
+                        Text("Add a reminder like school run, medication, or picking up the kids.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(Array(viewModel.reminders.enumerated()), id: \.element.id) { index, reminder in
+                            VStack(alignment: .leading, spacing: 8) {
+                                TextField("Title (e.g. School run)", text: reminderBinding(at: index).title)
+                                    .font(.subheadline.weight(.semibold))
+                                DatePicker("Time", selection: reminderBinding(at: index).time, displayedComponents: .hourAndMinute)
+                                Text("Repeats on — tap a day to turn it on or off")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                HStack(spacing: 6) {
+                                    ForEach(1...7, id: \.self) { weekday in
+                                        let isOn = reminder.activeWeekdays.contains(weekday)
+                                        Button {
+                                            toggleWeekday(weekday, at: index)
+                                        } label: {
+                                            Text(Self.weekdaySymbols[weekday - 1])
+                                                .font(.caption.weight(.bold))
+                                                .frame(width: 32, height: 32)
+                                                .background(isOn ? Color.indigo : Color.clear, in: Circle())
+                                                .overlay(
+                                                    Circle().strokeBorder(isOn ? Color.clear : Color.secondary.opacity(0.5), lineWidth: 1.5)
+                                                )
+                                                .foregroundStyle(isOn ? .white : .secondary)
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                                Toggle("Enabled", isOn: reminderBinding(at: index).isActive)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                        .onDelete { offsets in
+                            for index in offsets {
+                                viewModel.deleteReminder(id: viewModel.reminders[index].id)
+                            }
+                        }
+                    }
+
+                    Button {
+                        viewModel.addReminder()
+                    } label: {
+                        Label("Add reminder", systemImage: "plus")
+                    }
+                } header: {
+                    Text("Reminders")
+                } footer: {
+                    Text("Repeats at the chosen time on every selected day.")
+                }
+            }
+            .navigationTitle("Tasks/Reminders")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    AppModeMenu()
+                }
+            }
+            .sheet(item: $timerSheetTask) { task in
+                TimerDurationSheet(taskTitle: task.title) { minutes in
+                    viewModel.startTimer(for: task.id, minutes: minutes)
+                }
+                .presentationDetents([.medium])
+            }
+            .onAppear {
+                viewModel.migrateFromMaintenanceIfNeeded(maintenanceItems)
+                viewModel.migrateRemindersIfNeeded(settingsList.first?.reminders ?? [])
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func taskRow(for task: UserTask) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                withAnimation { viewModel.toggleTask(id: task.id) }
+            } label: {
+                Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(task.isCompleted ? .green : .indigo)
+            }
+            .buttonStyle(.plain)
+
+            Text(task.title)
+                .foregroundStyle(task.isCompleted ? .secondary : .primary)
+                .strikethrough(task.isCompleted)
+
+            Spacer()
+
+            if !task.isCompleted {
+                taskTimerControl(for: task)
+            }
+        }
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive) {
+                viewModel.deleteTask(id: task.id)
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+    }
+
+    private func addTask() {
+        let trimmed = newTaskTitle.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        let category = newTaskCategory.trimmingCharacters(in: .whitespaces)
+        viewModel.addTask(title: trimmed, category: category.isEmpty ? nil : category)
+        newTaskTitle = ""
+        newTaskCategory = ""
+        isTextFieldFocused = true
+    }
+
+    /// Shows a tappable timer icon for a task with no active timer, a live
+    /// ticking countdown (tap to cancel early) while one is running, or a
+    /// "Done" badge (tap to dismiss) once it's finished.
+    @ViewBuilder
+    private func taskTimerControl(for task: UserTask) -> some View {
+        if let endDate = task.timerEndDate {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                let remaining = endDate.timeIntervalSince(context.date)
+                if remaining > 0 {
+                    Button {
+                        viewModel.cancelTimer(for: task.id)
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "timer")
+                            Text(Self.formattedCountdown(remaining))
+                                .monospacedDigit()
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    Button {
+                        viewModel.clearTimer(for: task.id)
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "bell.fill")
+                            Text("Done")
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.red)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        } else {
+            Button {
+                timerSheetTask = task
+            } label: {
+                Image(systemName: "timer")
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private static func formattedCountdown(_ seconds: TimeInterval) -> String {
+        let total = Int(seconds.rounded(.up))
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
+}
+
+// MARK: - Timer Duration Sheet
+
+private struct TimerDurationSheet: View {
+    let taskTitle: String
+    let onStart: (Int) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var customMinutes = 10
+
+    private static let presets = [5, 10, 15, 25, 30, 45, 60]
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("For \"\(taskTitle)\"") {
+                    ForEach(Self.presets, id: \.self) { minutes in
+                        Button("\(minutes) min") {
+                            onStart(minutes)
+                            dismiss()
+                        }
+                    }
+                }
+                Section("Custom") {
+                    Stepper("\(customMinutes) min", value: $customMinutes, in: 1...180)
+                    Button {
+                        onStart(customMinutes)
+                        dismiss()
+                    } label: {
+                        Text("Start \(customMinutes) min timer")
+                            .fontWeight(.semibold)
+                    }
+                }
+            }
+            .navigationTitle("Start Timer")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+    }
+}

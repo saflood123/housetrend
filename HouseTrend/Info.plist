@@ -15,10 +15,6 @@
 			</array>
 		</dict>
 	</array>
-	<key>NSHealthShareUsageDescription</key>
-	<string>HouseTrend reads your health data from Apple Health to show your activity, heart rate, and other trends on your dashboard.</string>
-	<key>NSHealthUpdateUsageDescription</key>
-	<string>HouseTrend writes weight entries you log in the app back to Apple Health.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

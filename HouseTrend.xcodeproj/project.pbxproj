@@ -284,9 +284,10 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HouseTrend/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HouseTrend;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used by the Health add-on to scan activity screenshots and photos.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "The Health add-on reads your health data including steps, heart rate, HRV, VO2 max and weight to display your fitness trends.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "The Health add-on saves your weight to Apple Health so it stays in sync across all your devices and apps.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HouseTrend reads your health data from Apple Health to show your activity, heart rate, and other trends on your dashboard.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HouseTrend writes weight entries you log in the app back to Apple Health.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -339,9 +340,10 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HouseTrend/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HouseTrend;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used by the Health add-on to scan activity screenshots and photos.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "The Health add-on reads your health data including steps, heart rate, HRV, VO2 max and weight to display your fitness trends.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "The Health add-on saves your weight to Apple Health so it stays in sync across all your devices and apps.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HouseTrend reads your health data from Apple Health to show your activity, heart rate, and other trends on your dashboard.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "HouseTrend writes weight entries you log in the app back to Apple Health.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

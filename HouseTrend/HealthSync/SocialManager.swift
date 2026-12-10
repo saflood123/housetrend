@@ -306,6 +306,34 @@ final class SocialManager: ObservableObject {
         }
     }
 
+    // MARK: - Account Deletion
+
+    /// Permanently deletes the caller's account and all associated data (friends,
+    /// feed posts, weight history, app-data backups) from the backend. Idempotent —
+    /// matches the already-deployed `DELETE /account` Lambda route.
+    func deleteAccount() async -> Bool {
+        guard let token = sessionToken,
+              let url = URL(string: "\(apiURL)/account") else { return false }
+
+        var req = URLRequest(url: url)
+        req.httpMethod = "DELETE"
+        req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        req.timeoutInterval = 15
+
+        do {
+            let (_, response) = try await URLSession.shared.data(for: req)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { return false }
+            sessionToken    = nil
+            friends         = []
+            pendingReceived = []
+            pendingSent     = []
+            feed            = []
+            return true
+        } catch {
+            return false
+        }
+    }
+
     // MARK: - Feature Requests
 
     func submitFeatureRequest(title: String, description: String, category: String) async -> Bool {

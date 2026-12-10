@@ -1416,6 +1416,9 @@ struct ProfileTabView: View {
     @AppStorage("showStockPrices") private var showStockPrices = true
     @State private var showChartSettings = false
     @State private var showFeatureRequest = false
+    @State private var showDeleteAccountConfirm = false
+    @State private var isDeletingAccount = false
+    @State private var deleteAccountError: String?
 
     var body: some View {
         NavigationStack {
@@ -1455,6 +1458,19 @@ struct ProfileTabView: View {
                     } label: {
                         Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
                     }
+                    Button(role: .destructive) {
+                        showDeleteAccountConfirm = true
+                    } label: {
+                        if isDeletingAccount {
+                            HStack {
+                                ProgressView().scaleEffect(0.8)
+                                Text("Deleting Account…")
+                            }
+                        } else {
+                            Label("Delete Account", systemImage: "trash")
+                        }
+                    }
+                    .disabled(isDeletingAccount)
                 }
 
                 Section {
@@ -1536,6 +1552,32 @@ struct ProfileTabView: View {
             .sheet(isPresented: $showFeatureRequest) {
                 FeatureRequestSheet()
                     .environmentObject(social)
+            }
+            .alert("Delete Account?", isPresented: $showDeleteAccountConfirm) {
+                Button("Delete", role: .destructive) {
+                    Task {
+                        isDeletingAccount = true
+                        let success = await social.deleteAccount()
+                        isDeletingAccount = false
+                        if success {
+                            authManager.signOut()
+                            supabaseAuth.signOut()
+                        } else {
+                            deleteAccountError = "Could not delete account. Please check your connection and try again."
+                        }
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This permanently deletes your account, friends, and shared activity history. This cannot be undone.")
+            }
+            .alert("Error", isPresented: Binding(
+                get: { deleteAccountError != nil },
+                set: { if !$0 { deleteAccountError = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(deleteAccountError ?? "")
             }
         }
     }

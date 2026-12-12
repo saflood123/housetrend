@@ -18,9 +18,36 @@ struct UserTask: Identifiable, Codable {
     /// older persisted tasks (saved before timers existed) defaults to nil.
     var timerEndDate: Date? = nil
     /// Free-form grouping label (e.g. "House Maintenance", a property address).
-    /// Optional so older persisted tasks (saved before categories existed)
-    /// decode with nil, which the UI treats as "Other".
-    var category: String? = nil
+    /// Required going forward — the UI won't let you add a task without one, so
+    /// tasks don't quietly pile up unassigned. Still decodes safely to "Other"
+    /// for tasks saved before categories were mandatory.
+    var category: String
+
+    init(
+        id: UUID = UUID(),
+        title: String,
+        isCompleted: Bool = false,
+        createdAt: Date = Date(),
+        timerEndDate: Date? = nil,
+        category: String
+    ) {
+        self.id = id
+        self.title = title
+        self.isCompleted = isCompleted
+        self.createdAt = createdAt
+        self.timerEndDate = timerEndDate
+        self.category = category
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        title = try container.decode(String.self, forKey: .title)
+        isCompleted = try container.decode(Bool.self, forKey: .isCompleted)
+        createdAt = try container.decode(Date.self, forKey: .createdAt)
+        timerEndDate = try container.decodeIfPresent(Date.self, forKey: .timerEndDate)
+        category = try container.decodeIfPresent(String.self, forKey: .category) ?? "Other"
+    }
 }
 
 @MainActor
@@ -110,7 +137,7 @@ final class TasksViewModel: ObservableObject {
     private func backfillCategoriesFromMaintenance(_ items: [MaintenanceItem]) {
         var changed = false
         for item in items {
-            if let idx = tasks.firstIndex(where: { $0.id == item.id }), tasks[idx].category == nil {
+            if let idx = tasks.firstIndex(where: { $0.id == item.id }), tasks[idx].category == "Other" {
                 tasks[idx].category = item.group
                 changed = true
             }
@@ -166,7 +193,7 @@ final class TasksViewModel: ObservableObject {
         }
     }
 
-    func addTask(title: String, category: String? = nil) {
+    func addTask(title: String, category: String) {
         tasks.append(UserTask(title: title, category: category))
         save()
     }
@@ -255,11 +282,13 @@ final class TasksViewModel: ObservableObject {
 
     // MARK: - Supabase Sync
 
-    /// Fire-and-forget sync after every local change — same "best-effort, silent"
-    /// pattern DashboardViewModel already uses for its own Supabase backups. If
-    /// there's no session yet (supabaseAuth unset or not signed in), this just
-    /// no-ops; local persistence above is unaffected either way.
-    private func autoSyncToSupabase() {
+    /// Fire-and-forget sync after every local change, and also called once on
+    /// appear (after the session restores) to catch tasks created before this
+    /// sync existed or edited while offline. Same "best-effort, silent" pattern
+    /// DashboardViewModel already uses for its own Supabase backups. If there's
+    /// no session yet (supabaseAuth unset or not signed in), this just no-ops;
+    /// local persistence above is unaffected either way.
+    func autoSyncToSupabase() {
         guard let supabaseAuth, !supabaseAuth.userId.isEmpty else { return }
         let userId = supabaseAuth.userId
         let accessToken = supabaseAuth.accessToken
@@ -280,7 +309,7 @@ final class TasksViewModel: ObservableObject {
                 "id": task.id.uuidString,
                 "user_id": userId,
                 "title": task.title,
-                "description": task.category ?? "",
+                "description": task.category,
                 "status": task.isCompleted ? "done" : "todo",
             ]
         }
@@ -305,15 +334,13 @@ struct TasksRootView: View {
     @State private var newTaskTitle = ""
     @State private var newTaskCategory = ""
     @State private var timerSheetTask: UserTask? = nil
-    @State private var isSyncing = false
-    @State private var syncResultMessage: String?
     @FocusState private var isTextFieldFocused: Bool
 
     private static let uncategorizedLabel = "Other"
     private static let weekdaySymbols = Calendar.current.shortWeekdaySymbols
 
     private func categoryLabel(for task: UserTask) -> String {
-        let trimmed = task.category?.trimmingCharacters(in: .whitespaces) ?? ""
+        let trimmed = task.category.trimmingCharacters(in: .whitespaces)
         return trimmed.isEmpty ? Self.uncategorizedLabel : trimmed
     }
 
@@ -324,6 +351,13 @@ struct TasksRootView: View {
             if rhs == Self.uncategorizedLabel { return true }
             return lhs < rhs
         }
+    }
+
+    /// Real, user-chosen categories already in use (excludes the synthetic "Other"
+    /// fallback label), offered as quick-pick suggestions — typing a new value in
+    /// the text field still works for a category that doesn't exist yet.
+    private var existingCategories: [String] {
+        categories.filter { $0 != Self.uncategorizedLabel }
     }
 
     private func tasks(in category: String) -> [UserTask] {
@@ -366,11 +400,26 @@ struct TasksRootView: View {
                                 .font(.title3)
                                 .foregroundStyle(.indigo)
                         }
-                        .disabled(newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .disabled(
+                            newTaskTitle.trimmingCharacters(in: .whitespaces).isEmpty ||
+                            newTaskCategory.trimmingCharacters(in: .whitespaces).isEmpty
+                        )
                     }
-                    TextField("Category (optional)", text: $newTaskCategory)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    HStack {
+                        TextField("Category (required)", text: $newTaskCategory)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        if !existingCategories.isEmpty {
+                            Menu {
+                                ForEach(existingCategories, id: \.self) { category in
+                                    Button(category) { newTaskCategory = category }
+                                }
+                            } label: {
+                                Image(systemName: "chevron.down.circle")
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
                 }
 
                 if viewModel.tasks.isEmpty {
@@ -456,18 +505,6 @@ struct TasksRootView: View {
             .navigationTitle("Tasks/Reminders")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    if isSyncing {
-                        ProgressView()
-                    } else {
-                        Button {
-                            syncTasksToSupabase()
-                        } label: {
-                            Image(systemName: "icloud.and.arrow.up")
-                        }
-                        .disabled(supabaseAuth.userId.isEmpty)
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
                     AppModeMenu()
                 }
             }
@@ -477,14 +514,6 @@ struct TasksRootView: View {
                 }
                 .presentationDetents([.medium])
             }
-            .alert("Sync to Supabase", isPresented: Binding(
-                get: { syncResultMessage != nil },
-                set: { if !$0 { syncResultMessage = nil } }
-            )) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(syncResultMessage ?? "")
-            }
             .onAppear {
                 viewModel.migrateFromMaintenanceIfNeeded(maintenanceItems)
                 viewModel.migrateRemindersIfNeeded(settingsList.first?.reminders ?? [])
@@ -492,18 +521,8 @@ struct TasksRootView: View {
             }
             .task {
                 await supabaseAuth.restoreSession()
+                viewModel.autoSyncToSupabase()
             }
-        }
-    }
-
-    private func syncTasksToSupabase() {
-        isSyncing = true
-        Task {
-            let success = await viewModel.syncToSupabase(userId: supabaseAuth.userId, accessToken: supabaseAuth.accessToken)
-            isSyncing = false
-            syncResultMessage = success
-                ? "Pushed \(viewModel.tasks.count) task\(viewModel.tasks.count == 1 ? "" : "s") to Supabase."
-                : "Couldn't sync tasks. Check your connection and that you're signed in via the Health add-on."
         }
     }
 
@@ -539,9 +558,9 @@ struct TasksRootView: View {
 
     private func addTask() {
         let trimmed = newTaskTitle.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return }
         let category = newTaskCategory.trimmingCharacters(in: .whitespaces)
-        viewModel.addTask(title: trimmed, category: category.isEmpty ? nil : category)
+        guard !trimmed.isEmpty, !category.isEmpty else { return }
+        viewModel.addTask(title: trimmed, category: category)
         newTaskTitle = ""
         newTaskCategory = ""
         isTextFieldFocused = true

@@ -117,6 +117,15 @@ private struct DashboardView: View {
                             InsurancesCard(settings: settings, category: selectedCategory)
                         }
                         .buttonStyle(.plain)
+
+                        if selectedCategory == .residential, let homeProperty = filteredProperties.first {
+                            NavigationLink {
+                                MeterReadingsListView(property: homeProperty)
+                            } label: {
+                                MeterReadingsCard(property: homeProperty)
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
 
 
@@ -1055,6 +1064,12 @@ private struct EditablePropertyDetailView: View {
                     }
                 }
 
+                NavigationLink {
+                    MeterReadingsListView(property: property)
+                } label: {
+                    Label("Meter Readings", systemImage: "gauge.with.dots.needle.bottom.50percent")
+                }
+
                 if property.category == .buyToLet {
                     LabeledContent("Monthly net profit (after expenses)") {
                         Text(monthlyProfit, format: .currency(code: "GBP"))
@@ -1654,6 +1669,133 @@ private struct InsurancesListView: View {
             rescheduleAllReminders()
             syncCashFlowLinks()
         }
+    }
+}
+
+// Usage since the previous reading of the same meter (by name), if one exists before it.
+private func meterUsage(for reading: MeterReading, among readings: [MeterReading]) -> (delta: Double, days: Int)? {
+    let priorReadings = readings.filter { $0.meterName == reading.meterName && $0.date < reading.date }
+    guard let previous = priorReadings.max(by: { $0.date < $1.date }) else { return nil }
+    let days = Calendar.current.dateComponents([.day], from: previous.date, to: reading.date).day ?? 0
+    return (reading.reading - previous.reading, days)
+}
+
+private struct MeterReadingsCard: View {
+    let property: Property
+
+    private var latestPerMeter: [MeterReading] {
+        Dictionary(grouping: property.meterReadings, by: \.meterName)
+            .values
+            .compactMap { $0.max(by: { $0.date < $1.date }) }
+            .sorted { $0.meterName < $1.meterName }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Meter Readings", systemImage: "gauge.with.dots.needle.bottom.50percent")
+                .font(.title3.weight(.bold))
+
+            if latestPerMeter.isEmpty {
+                Text("Log electricity, gas, water, or any custom meter to track usage over time.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(latestPerMeter) { entry in
+                    let usage = meterUsage(for: entry, among: property.meterReadings)
+                    LabeledContent(entry.meterName.isEmpty ? "Meter" : entry.meterName) {
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(entry.reading, format: .number.precision(.fractionLength(0...2)))
+                            if let usage {
+                                Text("+\(usage.delta, format: .number.precision(.fractionLength(0...2))) over \(usage.days)d")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            if entry.cost > 0 {
+                                Text(entry.cost, format: .currency(code: "GBP"))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            if usage == nil && entry.cost <= 0 {
+                                Text(entry.date, format: .dateTime.day().month().year())
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+private struct MeterReadingsListView: View {
+    @Bindable var property: Property
+
+    private var sortedIndices: [Int] {
+        property.meterReadings.indices.sorted {
+            property.meterReadings[$0].date > property.meterReadings[$1].date
+        }
+    }
+
+    var body: some View {
+        List {
+            Section {
+                if property.meterReadings.isEmpty {
+                    Text("Log a meter reading to start tracking usage over time.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(sortedIndices, id: \.self) { index in
+                        VStack(alignment: .leading, spacing: 8) {
+                            TextField("Meter (e.g. Electricity, Gas, Water)", text: $property.meterReadings[index].meterName)
+                                .font(.subheadline.weight(.semibold))
+                            DatePicker("Date", selection: $property.meterReadings[index].date, displayedComponents: .date)
+                            HStack {
+                                Text("Reading")
+                                Spacer()
+                                TextField("0", value: $property.meterReadings[index].reading, format: .number)
+                                    .keyboardType(.decimalPad)
+                                    .multilineTextAlignment(.trailing)
+                            }
+                            HStack {
+                                Text("Cost")
+                                Spacer()
+                                TextField("Optional", value: $property.meterReadings[index].cost, format: .currency(code: "GBP"))
+                                    .keyboardType(.decimalPad)
+                                    .multilineTextAlignment(.trailing)
+                            }
+                            TextField("Notes (optional)", text: $property.meterReadings[index].notes)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            if let usage = meterUsage(for: property.meterReadings[index], among: property.meterReadings) {
+                                Text("Usage: +\(usage.delta, format: .number.precision(.fractionLength(0...2))) over \(usage.days) day\(usage.days == 1 ? "" : "s")")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    .onDelete { offsets in
+                        let indicesToDelete = offsets.map { sortedIndices[$0] }.sorted(by: >)
+                        for index in indicesToDelete {
+                            property.meterReadings.remove(at: index)
+                        }
+                    }
+                }
+
+                Button {
+                    property.meterReadings.append(MeterReading())
+                } label: {
+                    Label("Add reading", systemImage: "plus")
+                }
+            } footer: {
+                Text("Track electricity, gas, water, or any custom meter over time.")
+            }
+        }
+        .navigationTitle("Meter Readings")
     }
 }
 

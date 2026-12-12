@@ -31,6 +31,18 @@ struct DinnerPlan: Identifiable, Codable, Equatable {
     var meal = ""
 }
 
+// A single utility meter reading (electricity, gas, water, or any custom meter the user
+// names), shown on the Home (Residential) tab to track usage over time.
+struct MeterReading: Identifiable, Codable, Equatable {
+    var id = UUID()
+    var meterName: String = ""
+    var date: Date = .now
+    var reading: Double = 0.0
+    // What was billed/paid for usage up to this reading (optional — 0 means not entered).
+    var cost: Double = 0.0
+    var notes: String = ""
+}
+
 // A recurring daily reminder (e.g. "Pick up child", "Take tablet") shown on the Residential
 // tab — not tied to any due date, just a time of day and which weekdays it applies to.
 struct Reminder: Identifiable, Codable, Equatable {
@@ -460,6 +472,8 @@ final class Property {
     var mortgageInterestRate: Double = 0.0
     var mortgageBalance: Double = 0.0
     var expenses: [Expense] = []
+    // Utility meter readings (electricity, gas, water, or custom) logged for this property.
+    var meterReadings: [MeterReading] = []
     var transactions: [Transaction] = []
     var recurringTransactions: [RecurringTransaction] = []
     var originalPrice: Double = 0.0
@@ -523,6 +537,7 @@ final class Property {
         mortgageInterestRate: Double = 0.0,
         mortgageBalance: Double = 0.0,
         expenses: [Expense] = [],
+        meterReadings: [MeterReading] = [],
         transactions: [Transaction] = [],
         recurringTransactions: [RecurringTransaction] = [],
         originalPrice: Double = 0.0,
@@ -550,6 +565,7 @@ final class Property {
         self.mortgageInterestRate = mortgageInterestRate
         self.mortgageBalance = mortgageBalance
         self.expenses = expenses
+        self.meterReadings = meterReadings
         self.transactions = transactions
         self.recurringTransactions = recurringTransactions
         self.originalPrice = originalPrice

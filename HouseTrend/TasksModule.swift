@@ -32,6 +32,11 @@ final class TasksViewModel: ObservableObject {
     /// module's own key instead of inside AppSettings.
     @Published var reminders: [Reminder] = []
 
+    /// Set by TasksRootView once it has a (possibly-restored) Supabase session.
+    /// Best-effort, silent background sync — if there's no session yet, `save()`
+    /// simply no-ops on the Supabase side and local persistence is unaffected.
+    weak var supabaseAuth: SupabaseAuthManager?
+
     private let tasksKey = "standaloneTasks"
     private let remindersKey = "standaloneReminders"
     private let migratedFlagKey = "standaloneTasksMigratedFromHealthSync"
@@ -181,6 +186,20 @@ final class TasksViewModel: ObservableObject {
         cancelTimerNotification(for: id)
         tasks.removeAll { $0.id == id }
         save()
+        deleteFromSupabase(id: id)
+    }
+
+    /// Upserting the remaining tasks (via save() → autoSyncToSupabase) never removes a
+    /// row that's already gone locally, so a deletion needs its own explicit call.
+    private func deleteFromSupabase(id: UUID) {
+        guard let supabaseAuth, !supabaseAuth.userId.isEmpty else { return }
+        let accessToken = supabaseAuth.accessToken
+        Task {
+            try? await PostgresClient(accessToken: accessToken).delete(
+                table: "app_dev_tasks",
+                filters: ["id=eq.\(id.uuidString)"]
+            )
+        }
     }
 
     // MARK: - Timer
@@ -231,16 +250,63 @@ final class TasksViewModel: ObservableObject {
         if let data = try? JSONEncoder().encode(tasks) {
             UserDefaults.standard.set(data, forKey: tasksKey)
         }
+        autoSyncToSupabase()
+    }
+
+    // MARK: - Supabase Sync
+
+    /// Fire-and-forget sync after every local change — same "best-effort, silent"
+    /// pattern DashboardViewModel already uses for its own Supabase backups. If
+    /// there's no session yet (supabaseAuth unset or not signed in), this just
+    /// no-ops; local persistence above is unaffected either way.
+    private func autoSyncToSupabase() {
+        guard let supabaseAuth, !supabaseAuth.userId.isEmpty else { return }
+        let userId = supabaseAuth.userId
+        let accessToken = supabaseAuth.accessToken
+        Task {
+            _ = await syncToSupabase(userId: userId, accessToken: accessToken)
+        }
+    }
+
+    /// Pushes every local task up to the `app_dev_tasks` Supabase table — reuses
+    /// whatever Supabase session is already active from signing in via the Health
+    /// add-on (same shared keychain service), rather than requiring a separate
+    /// sign-in flow here. `category` rides along in `description` since UserTask
+    /// has no separate free-text description field.
+    func syncToSupabase(userId: String, accessToken: String) async -> Bool {
+        guard !userId.isEmpty, !tasks.isEmpty else { return false }
+        let rows: [[String: Any]] = tasks.map { task in
+            [
+                "id": task.id.uuidString,
+                "user_id": userId,
+                "title": task.title,
+                "description": task.category ?? "",
+                "status": task.isCompleted ? "done" : "todo",
+            ]
+        }
+        do {
+            try await PostgresClient(accessToken: accessToken).upsertMany(
+                table: "app_dev_tasks",
+                onConflict: "id",
+                rows: rows
+            )
+            return true
+        } catch {
+            return false
+        }
     }
 }
 
 struct TasksRootView: View {
     @StateObject private var viewModel = TasksViewModel()
+    @StateObject private var supabaseAuth = SupabaseAuthManager()
     @Query private var maintenanceItems: [MaintenanceItem]
     @Query private var settingsList: [AppSettings]
     @State private var newTaskTitle = ""
     @State private var newTaskCategory = ""
     @State private var timerSheetTask: UserTask? = nil
+    @State private var isSyncing = false
+    @State private var syncResultMessage: String?
     @FocusState private var isTextFieldFocused: Bool
 
     private static let uncategorizedLabel = "Other"
@@ -390,6 +456,18 @@ struct TasksRootView: View {
             .navigationTitle("Tasks/Reminders")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
+                    if isSyncing {
+                        ProgressView()
+                    } else {
+                        Button {
+                            syncTasksToSupabase()
+                        } label: {
+                            Image(systemName: "icloud.and.arrow.up")
+                        }
+                        .disabled(supabaseAuth.userId.isEmpty)
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     AppModeMenu()
                 }
             }
@@ -399,10 +477,33 @@ struct TasksRootView: View {
                 }
                 .presentationDetents([.medium])
             }
+            .alert("Sync to Supabase", isPresented: Binding(
+                get: { syncResultMessage != nil },
+                set: { if !$0 { syncResultMessage = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(syncResultMessage ?? "")
+            }
             .onAppear {
                 viewModel.migrateFromMaintenanceIfNeeded(maintenanceItems)
                 viewModel.migrateRemindersIfNeeded(settingsList.first?.reminders ?? [])
+                viewModel.supabaseAuth = supabaseAuth
             }
+            .task {
+                await supabaseAuth.restoreSession()
+            }
+        }
+    }
+
+    private func syncTasksToSupabase() {
+        isSyncing = true
+        Task {
+            let success = await viewModel.syncToSupabase(userId: supabaseAuth.userId, accessToken: supabaseAuth.accessToken)
+            isSyncing = false
+            syncResultMessage = success
+                ? "Pushed \(viewModel.tasks.count) task\(viewModel.tasks.count == 1 ? "" : "s") to Supabase."
+                : "Couldn't sync tasks. Check your connection and that you're signed in via the Health add-on."
         }
     }
 

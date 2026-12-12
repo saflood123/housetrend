@@ -131,3 +131,25 @@ alter table gym_sessions enable row level security;
 drop policy if exists "gym_sessions_owner" on gym_sessions;
 create policy "gym_sessions_owner" on gym_sessions
     for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- MARK: - App development task backlog
+--
+-- Personal backlog of feature/bug ideas for the HouseTrend app itself — not
+-- app-runtime data. Kept under the same owner-only RLS as every other table
+-- here (not an open table) so only the signed-in user can read or write it.
+
+create table if not exists app_dev_tasks (
+    id          uuid primary key default gen_random_uuid(),
+    user_id     uuid not null references auth.users(id),
+    title       text not null,
+    description text not null default '',
+    status      text not null default 'todo', -- 'todo' | 'in_progress' | 'done'
+    created_at  timestamptz not null default now(),
+    updated_at  timestamptz not null default now()
+);
+
+alter table app_dev_tasks enable row level security;
+
+drop policy if exists "app_dev_tasks_owner" on app_dev_tasks;
+create policy "app_dev_tasks_owner" on app_dev_tasks
+    for all using (auth.uid() = user_id) with check (auth.uid() = user_id);

@@ -333,6 +333,11 @@ final class TasksViewModel: ObservableObject {
     }
 }
 
+private enum TasksSection: String, CaseIterable {
+    case tasks = "Tasks"
+    case reminders = "Reminders"
+}
+
 struct TasksRootView: View {
     @StateObject private var viewModel = TasksViewModel()
     @StateObject private var supabaseAuth = SupabaseAuthManager()
@@ -342,6 +347,7 @@ struct TasksRootView: View {
     @State private var newTaskCategory = ""
     @State private var timerSheetTask: UserTask? = nil
     @State private var categoryEditTask: UserTask? = nil
+    @State private var selectedSection: TasksSection = .tasks
     @FocusState private var isTextFieldFocused: Bool
 
     private static let uncategorizedLabel = "Other"
@@ -397,6 +403,18 @@ struct TasksRootView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Picker("Section", selection: $selectedSection) {
+                        ForEach(TasksSection.allCases, id: \.self) { section in
+                            Text(section.rawValue).tag(section)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+
+                if selectedSection == .tasks {
                 Section {
                     HStack {
                         TextField("Add a task...", text: $newTaskTitle)
@@ -455,7 +473,9 @@ struct TasksRootView: View {
                         }
                     }
                 }
+                } // selectedSection == .tasks
 
+                if selectedSection == .reminders {
                 Section {
                     if viewModel.reminders.isEmpty {
                         Text("Add a reminder like school run, medication, or picking up the kids.")
@@ -509,6 +529,7 @@ struct TasksRootView: View {
                 } footer: {
                     Text("Repeats at the chosen time on every selected day.")
                 }
+                } // selectedSection == .reminders
             }
             .navigationTitle("Tasks/Reminders")
             .toolbar {

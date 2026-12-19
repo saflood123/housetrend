@@ -676,12 +676,19 @@ extension HealthKitManager {
         async let diastolicSamples = fetchQuantitySamples(type: diastolicType, predicate: predicate)
         let (systolics, diastolics) = await (systolicSamples, diastolicSamples)
 
-        var diastolicByDate: [Date: HKQuantitySample] = [:]
-        for sample in diastolics { diastolicByDate[sample.startDate] = sample }
+        // Keyed by minute, not exact Date equality — HouseTrend's own manual entry
+        // (saveBloodPressure) gives both components byte-identical timestamps, but
+        // readings written by other sources (e.g. a Withings device's correlation)
+        // aren't guaranteed to match to the sub-second, which silently dropped
+        // every externally-sourced reading from this pairing before.
+        func minuteKey(_ date: Date) -> TimeInterval { (date.timeIntervalSince1970 / 60).rounded() }
+
+        var diastolicByMinute: [TimeInterval: HKQuantitySample] = [:]
+        for sample in diastolics { diastolicByMinute[minuteKey(sample.startDate)] = sample }
 
         let unit = HKUnit.millimeterOfMercury()
         return systolics.compactMap { systolicSample -> BloodPressureReading? in
-            guard let diastolicSample = diastolicByDate[systolicSample.startDate] else { return nil }
+            guard let diastolicSample = diastolicByMinute[minuteKey(systolicSample.startDate)] else { return nil }
             return BloodPressureReading(
                 date: systolicSample.startDate,
                 systolic: systolicSample.quantity.doubleValue(for: unit),

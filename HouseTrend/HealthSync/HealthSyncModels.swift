@@ -444,16 +444,6 @@ struct KetoDay: Identifiable, Codable {
     let wasKeto: Bool
 }
 
-// MARK: - Stock Quote
-
-struct StockQuote: Identifiable, Codable {
-    var id: String { symbol }
-    let symbol: String
-    let price: Double
-    let changePercent: Double
-    let fetchedAt: Date
-}
-
 // MARK: - Comparable clamp
 
 extension Comparable {

@@ -41,6 +41,35 @@ struct MeterReading: Identifiable, Codable, Equatable {
     // What was billed/paid for usage up to this reading (optional — 0 means not entered).
     var cost: Double = 0.0
     var notes: String = ""
+
+    init(
+        id: UUID = UUID(),
+        meterName: String = "",
+        date: Date = .now,
+        reading: Double = 0.0,
+        cost: Double = 0.0,
+        notes: String = ""
+    ) {
+        self.id = id
+        self.meterName = meterName
+        self.date = date
+        self.reading = reading
+        self.cost = cost
+        self.notes = notes
+    }
+
+    // Custom decoding so readings saved before `cost` existed don't crash on launch —
+    // Codable's synthesized decoder treats every non-optional field as required even when
+    // it has a default value, so a missing key has to be handled explicitly here instead.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        meterName = try container.decode(String.self, forKey: .meterName)
+        date = try container.decode(Date.self, forKey: .date)
+        reading = try container.decode(Double.self, forKey: .reading)
+        cost = try container.decodeIfPresent(Double.self, forKey: .cost) ?? 0.0
+        notes = try container.decode(String.self, forKey: .notes)
+    }
 }
 
 // A recurring daily reminder (e.g. "Pick up child", "Take tablet") shown on the Residential

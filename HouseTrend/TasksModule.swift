@@ -198,6 +198,13 @@ final class TasksViewModel: ObservableObject {
         save()
     }
 
+    func updateCategory(for id: UUID, to category: String) {
+        let trimmed = category.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty, let idx = tasks.firstIndex(where: { $0.id == id }) else { return }
+        tasks[idx].category = trimmed
+        save()
+    }
+
     func toggleTask(id: UUID) {
         if let idx = tasks.firstIndex(where: { $0.id == id }) {
             tasks[idx].isCompleted.toggle()
@@ -334,6 +341,7 @@ struct TasksRootView: View {
     @State private var newTaskTitle = ""
     @State private var newTaskCategory = ""
     @State private var timerSheetTask: UserTask? = nil
+    @State private var categoryEditTask: UserTask? = nil
     @FocusState private var isTextFieldFocused: Bool
 
     private static let uncategorizedLabel = "Other"
@@ -514,6 +522,12 @@ struct TasksRootView: View {
                 }
                 .presentationDetents([.medium])
             }
+            .sheet(item: $categoryEditTask) { task in
+                CategoryEditSheet(taskTitle: task.title, currentCategory: task.category, existingCategories: existingCategories) { newCategory in
+                    viewModel.updateCategory(for: task.id, to: newCategory)
+                }
+                .presentationDetents([.medium])
+            }
             .onAppear {
                 viewModel.migrateFromMaintenanceIfNeeded(maintenanceItems)
                 viewModel.migrateRemindersIfNeeded(settingsList.first?.reminders ?? [])
@@ -546,6 +560,14 @@ struct TasksRootView: View {
             if !task.isCompleted {
                 taskTimerControl(for: task)
             }
+        }
+        .swipeActions(edge: .leading) {
+            Button {
+                categoryEditTask = task
+            } label: {
+                Label("Category", systemImage: "folder")
+            }
+            .tint(.indigo)
         }
         .swipeActions(edge: .trailing) {
             Button(role: .destructive) {
@@ -619,6 +641,58 @@ struct TasksRootView: View {
 }
 
 // MARK: - Timer Duration Sheet
+
+// MARK: - Category Edit Sheet
+
+private struct CategoryEditSheet: View {
+    let taskTitle: String
+    let currentCategory: String
+    let existingCategories: [String]
+    let onSave: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var categoryText: String
+
+    init(taskTitle: String, currentCategory: String, existingCategories: [String], onSave: @escaping (String) -> Void) {
+        self.taskTitle = taskTitle
+        self.currentCategory = currentCategory
+        self.existingCategories = existingCategories
+        self.onSave = onSave
+        _categoryText = State(initialValue: currentCategory)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("For \"\(taskTitle)\"") {
+                    TextField("Category", text: $categoryText)
+                }
+                if !existingCategories.isEmpty {
+                    Section("Existing categories") {
+                        ForEach(existingCategories, id: \.self) { category in
+                            Button(category) { categoryText = category }
+                                .foregroundStyle(category == categoryText ? Color.indigo : Color.primary)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Change Category")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Save") {
+                        onSave(categoryText)
+                        dismiss()
+                    }
+                    .fontWeight(.semibold)
+                    .disabled(categoryText.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+        }
+    }
+}
 
 private struct TimerDurationSheet: View {
     let taskTitle: String

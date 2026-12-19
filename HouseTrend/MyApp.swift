@@ -33,6 +33,27 @@ enum AppMode: String, CaseIterable, Identifiable {
     var isAddOn: Bool { self != .residential }
 
     static let addOns: [AppMode] = allCases.filter(\.isAddOn)
+
+    /// Runs once, before any mode has ever been selected, to default genuinely
+    /// fresh installs to Health + Tasks/Reminders (hiding Buy to let) without
+    /// touching anyone who's already used the app — "selectedPropertyCategoryRawValue"
+    /// already gets set the moment an existing user picks a mode, so its absence
+    /// is a reliable "never used before" signal. Deliberately UserDefaults-only;
+    /// no SwiftData/Property/Company data is read or touched.
+    static func applyNewUserAddOnDefaultIfNeeded() {
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: "selectedPropertyCategoryRawValue") == nil,
+              defaults.object(forKey: "disabledAddOnModes") == nil
+        else { return }
+        defaults.set(AppMode.buyToLet.rawValue, forKey: "disabledAddOnModes")
+    }
+
+    /// Add-ons the user hasn't hidden via "Manage Add-ons" — Home is never
+    /// included here since it's always available regardless of this setting.
+    static func enabledAddOns(disabledRaw: String) -> [AppMode] {
+        let disabled = Set(disabledRaw.split(separator: ",").map(String.init))
+        return addOns.filter { !disabled.contains($0.rawValue) }
+    }
 }
 
 @main struct HouseTrendApp: App {
@@ -53,6 +74,8 @@ enum AppMode: String, CaseIterable, Identifiable {
         } catch {
             fatalError("Failed to create model container: \(error)")
         }
+
+        AppMode.applyNewUserAddOnDefaultIfNeeded()
 
         let context = ModelContext(modelContainer)
         LegacyMigration.migrateIfNeeded(context: context)
@@ -150,6 +173,17 @@ extension EnvironmentValues {
 // Residential/Buy to let overview and the Health add-on's screens.
 struct AppModeMenu: View {
     @Environment(\.selectedAppMode) private var selectedMode
+    // Default stays "" (nothing hidden) here — new installs get Buy to let
+    // hidden via NewUserDefaultsMigration.migrateIfNeeded() instead, which can
+    // tell a genuinely fresh install apart from an existing user who just
+    // hasn't opened Manage Add-ons yet (this property wrapper's own default
+    // value can't tell the difference).
+    @AppStorage("disabledAddOnModes") private var disabledAddOnModesRaw: String = ""
+    @State private var showManageAddOns = false
+
+    private var visibleAddOns: [AppMode] {
+        AppMode.enabledAddOns(disabledRaw: disabledAddOnModesRaw)
+    }
 
     var body: some View {
         Menu {
@@ -157,21 +191,93 @@ struct AppModeMenu: View {
                 Label(AppMode.residential.rawValue, systemImage: AppMode.residential.systemImage)
                     .tag(AppMode.residential)
             }
-            Section("Add-ons") {
-                Picker("Add-ons", selection: selectedMode) {
-                    ForEach(AppMode.addOns) { mode in
-                        Label(mode.rawValue, systemImage: mode.systemImage).tag(mode)
+            if !visibleAddOns.isEmpty {
+                Section("Add-ons") {
+                    Picker("Add-ons", selection: selectedMode) {
+                        ForEach(visibleAddOns) { mode in
+                            Label(mode.rawValue, systemImage: mode.systemImage).tag(mode)
+                        }
                     }
                 }
             }
+            Button {
+                showManageAddOns = true
+            } label: {
+                Label("Manage Add-ons...", systemImage: "slider.horizontal.3")
+            }
         } label: {
             Label(selectedMode.wrappedValue.rawValue, systemImage: "arrow.left.arrow.right.circle")
+        }
+        .sheet(isPresented: $showManageAddOns) {
+            ManageAddOnsSheet()
+        }
+    }
+}
+
+// MARK: - Manage Add-ons Sheet
+
+private struct ManageAddOnsSheet: View {
+    // Default stays "" (nothing hidden) here — new installs get Buy to let
+    // hidden via NewUserDefaultsMigration.migrateIfNeeded() instead, which can
+    // tell a genuinely fresh install apart from an existing user who just
+    // hasn't opened Manage Add-ons yet (this property wrapper's own default
+    // value can't tell the difference).
+    @AppStorage("disabledAddOnModes") private var disabledAddOnModesRaw: String = ""
+    @Environment(\.dismiss) private var dismiss
+
+    private var disabledSet: Set<String> {
+        Set(disabledAddOnModesRaw.split(separator: ",").map(String.init))
+    }
+
+    private func isEnabled(_ mode: AppMode) -> Bool {
+        !disabledSet.contains(mode.rawValue)
+    }
+
+    private func setEnabled(_ mode: AppMode, _ enabled: Bool) {
+        var set = disabledSet
+        if enabled { set.remove(mode.rawValue) } else { set.insert(mode.rawValue) }
+        disabledAddOnModesRaw = set.sorted().joined(separator: ",")
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    ForEach(AppMode.addOns) { mode in
+                        Toggle(isOn: Binding(
+                            get: { isEnabled(mode) },
+                            set: { setEnabled(mode, $0) }
+                        )) {
+                            Label(mode.rawValue, systemImage: mode.systemImage)
+                        }
+                    }
+                } footer: {
+                    Text("Hide add-ons you don't use from the mode switcher. Home always stays available.")
+                }
+            }
+            .navigationTitle("Manage Add-ons")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                }
+            }
         }
     }
 }
 
 private struct ModeSelectionView: View {
     let onSelect: (AppMode) -> Void
+    // Default stays "" (nothing hidden) here — new installs get Buy to let
+    // hidden via NewUserDefaultsMigration.migrateIfNeeded() instead, which can
+    // tell a genuinely fresh install apart from an existing user who just
+    // hasn't opened Manage Add-ons yet (this property wrapper's own default
+    // value can't tell the difference).
+    @AppStorage("disabledAddOnModes") private var disabledAddOnModesRaw: String = ""
+
+    private var visibleAddOns: [AppMode] {
+        AppMode.enabledAddOns(disabledRaw: disabledAddOnModesRaw)
+    }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -198,12 +304,14 @@ private struct ModeSelectionView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
 
-                Text("Add-ons")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 8)
+                if !visibleAddOns.isEmpty {
+                    Text("Add-ons")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 8)
+                }
 
-                ForEach(AppMode.addOns) { mode in
+                ForEach(visibleAddOns) { mode in
                     Button {
                         onSelect(mode)
                     } label: {

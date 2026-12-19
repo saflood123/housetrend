@@ -44,13 +44,11 @@ struct MainTabView: View {
 
             async let healthLoad: Void  = viewModel.loadHealthKit(using: healthManager)
             async let feedLoad: Void    = socialManager.fetchFeed()
-            async let stockLoad: Void  = viewModel.loadStockQuotes()
-            _ = await (healthLoad, feedLoad, stockLoad)
+            _ = await (healthLoad, feedLoad)
             healthManager.startObservingWeight()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
             Task { await viewModel.loadHealthKit(using: healthManager) }
-            Task { await viewModel.loadStockQuotes() }
         }
         .onChange(of: healthManager.weightChangeToken) { _, _ in
             Task { await viewModel.loadWeight(using: healthManager) }
@@ -74,7 +72,6 @@ struct TodayView: View {
     @AppStorage("showWeight") private var showWeight = true
     @AppStorage("showBloodPressure") private var showBloodPressure = true
     @AppStorage("showKetoDays") private var showKetoDays = true
-    @AppStorage("showStockPrices") private var showStockPrices = true
     @State private var showStepsChart = false
     @State private var showHeartRateChart = false
     @State private var showWeightChart = false
@@ -508,16 +505,6 @@ struct TodayView: View {
                             }
                             .onTapGesture { showKetoPPMEntry = true }
                         }
-                        if showStockPrices {
-                            ForEach(viewModel.stockQuotes) { quote in
-                                TodayStatCard(
-                                    label: quote.symbol,
-                                    value: String(format: "$%.2f", quote.price),
-                                    icon: quote.changePercent >= 0 ? "chart.line.uptrend.xyaxis" : "chart.line.downtrend.xyaxis",
-                                    color: quote.changePercent >= 0 ? .green : .red
-                                )
-                            }
-                        }
                     }
 
                     let weeklyCircles = WeeklyActivityCircles(
@@ -620,8 +607,7 @@ struct TodayView: View {
                     showVO2Max: $showVO2Max,
                     showWeight: $showWeight,
                     showBloodPressure: $showBloodPressure,
-                    showKetoDays: $showKetoDays,
-                    showStockPrices: $showStockPrices
+                    showKetoDays: $showKetoDays
                 )
             }
             .sheet(isPresented: $showExerciseLog) {
@@ -927,8 +913,6 @@ private struct EditDashboardSheet: View {
     @Binding var showWeight: Bool
     @Binding var showBloodPressure: Bool
     @Binding var showKetoDays: Bool
-    @Binding var showStockPrices: Bool
-    @AppStorage("stockTickers") private var stockTickers = ""
     @AppStorage("streakType") private var streakType: String = StreakType.anyActivity.rawValue
     @EnvironmentObject private var viewModel: DashboardViewModel
     @Environment(\.dismiss) private var dismiss
@@ -969,23 +953,6 @@ private struct EditDashboardSheet: View {
                         Label("Days Keto", systemImage: "leaf.fill")
                             .foregroundStyle(.green)
                     }
-                }
-
-                Section {
-                    Toggle(isOn: $showStockPrices) {
-                        Label("Stock Prices", systemImage: "chart.line.uptrend.xyaxis")
-                            .foregroundStyle(.green)
-                    }
-                    TextField("Tickers (e.g. AAPL, TSLA)", text: $stockTickers)
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-                        .onSubmit {
-                            Task { await viewModel.loadStockQuotes() }
-                        }
-                } header: {
-                    Text("Stocks")
-                } footer: {
-                    Text("Enter comma-separated ticker symbols. Prices update each time the app launches.")
                 }
 
                 Section("Streak Tracks") {
@@ -1413,7 +1380,6 @@ struct ProfileTabView: View {
     @AppStorage("userDOB")    private var userDOBInterval: Double = Date(timeIntervalSince1970: 0).timeIntervalSince1970
     @AppStorage("userSex")    private var userSexRaw: String = BiologicalSex.male.rawValue
     @AppStorage("shareActivities") private var shareActivities = true
-    @AppStorage("showStockPrices") private var showStockPrices = true
     @State private var showChartSettings = false
     @State private var showFeatureRequest = false
     @State private var showDeleteAccountConfirm = false
@@ -1428,11 +1394,11 @@ struct ProfileTabView: View {
                         title: "Health",
                         systemImage: "heart.fill",
                         color: .red,
-                        isSyncing: healthManager.isSyncing,
-                        lastSyncDate: healthManager.lastSyncDate,
-                        lastSyncCount: healthManager.lastSyncCount,
+                        isSyncing: viewModel.isSyncingToPostgres,
+                        lastSyncDate: viewModel.lastPostgresSyncDate,
+                        lastSyncCount: viewModel.lastPostgresSyncCount,
                         countLabel: "samples",
-                        errorMessage: healthManager.errorMessage
+                        errorMessage: viewModel.postgresSyncError
                     )
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
@@ -1528,9 +1494,6 @@ struct ProfileTabView: View {
                         showChartSettings = true
                     } label: {
                         Label("Visible Charts", systemImage: "chart.bar.xaxis")
-                    }
-                    Toggle(isOn: $showStockPrices) {
-                        Label("Show Stock Prices", systemImage: "chart.line.uptrend.xyaxis")
                     }
                 }
 

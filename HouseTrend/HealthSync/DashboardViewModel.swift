@@ -65,10 +65,17 @@ class DashboardViewModel: ObservableObject {
     @Published var cyclingPRs: [CyclingPR] = []
     @Published var ketoLog: [KetoDay] = []
     @Published var gymSessions: [GymSession] = []
-    @Published var stockQuotes: [StockQuote] = []
     @Published var ketoPPMLog: [DailyMetric] = []
     @Published var isBackfillingHistory = false
     @Published var backfillHistoryMessage: String?
+
+    /// Reflects backupHealthMetricsToPostgres()'s actual outcome, for the
+    /// Profile tab's Sync Status card — distinct from HealthKitManager's own
+    /// isSyncing/lastSyncDate, which track unrelated, unused legacy sync paths.
+    @Published var isSyncingToPostgres = false
+    @Published var lastPostgresSyncDate: Date?
+    @Published var lastPostgresSyncCount: Int = 0
+    @Published var postgresSyncError: String?
 
     /// Set to the signed-in Apple user ID so each user gets their own cache slot.
     var userId: String = ""
@@ -84,7 +91,6 @@ class DashboardViewModel: ObservableObject {
     private var ketoLogKey: String { "ketoLog_\(userId.isEmpty ? "default" : userId)" }
     private var gymSessionsKey: String { "gymSessions_\(userId.isEmpty ? "default" : userId)" }
     private var ketoPPMLogKey: String { "ketoPPMLog_\(userId.isEmpty ? "default" : userId)" }
-    private var stockQuotesKey: String { "stockQuotes_\(userId.isEmpty ? "default" : userId)" }
     private let dayFormatter: DateFormatter = {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f
     }()
@@ -136,10 +142,6 @@ class DashboardViewModel: ObservableObject {
         if let data = UserDefaults.standard.data(forKey: ketoPPMLogKey),
            let readings = try? JSONDecoder().decode([DailyMetric].self, from: data) {
             ketoPPMLog = readings
-        }
-        if let data = UserDefaults.standard.data(forKey: stockQuotesKey),
-           let quotes = try? JSONDecoder().decode([StockQuote].self, from: data) {
-            stockQuotes = quotes
         }
     }
 
@@ -315,44 +317,6 @@ class DashboardViewModel: ObservableObject {
         }
     }
 
-
-    // MARK: - Stock Quotes
-
-    func loadStockQuotes() async {
-        let tickers = UserDefaults.standard.string(forKey: "stockTickers") ?? ""
-        let symbols = tickers.split(separator: ",")
-            .map { $0.trimmingCharacters(in: .whitespaces).uppercased() }
-            .filter { !$0.isEmpty }
-        guard !symbols.isEmpty else { return }
-
-        var quotes: [StockQuote] = []
-        for symbol in symbols {
-            guard let url = URL(string: "https://query1.finance.yahoo.com/v8/finance/chart/\(symbol)?range=1d&interval=1d") else { continue }
-            do {
-                let (data, _) = try await URLSession.shared.data(from: url)
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-                   let chart = json["chart"] as? [String: Any],
-                   let results = chart["result"] as? [[String: Any]],
-                   let meta = results.first?["meta"] as? [String: Any],
-                   let price = meta["regularMarketPrice"] as? Double,
-                   let previousClose = meta["chartPreviousClose"] as? Double,
-                   previousClose > 0 {
-                    let changePct = ((price - previousClose) / previousClose) * 100
-                    quotes.append(StockQuote(symbol: symbol, price: price, changePercent: changePct, fetchedAt: Date()))
-                }
-            } catch {
-                // Skip failed symbols silently
-            }
-        }
-
-        await MainActor.run {
-            stockQuotes = quotes
-            if let data = try? JSONEncoder().encode(quotes) {
-                UserDefaults.standard.set(data, forKey: stockQuotesKey)
-            }
-        }
-    }
-
     /// Returns the most recent set for the given exercise name across all past sessions.
     func lastPerformance(for exerciseName: String, before date: Date) -> (weightKg: Double, reps: Int, sessionDate: Date)? {
         let normalised = exerciseName.lowercased()
@@ -445,70 +409,147 @@ class DashboardViewModel: ObservableObject {
     // one-time full-history export of everything ever recorded in Apple Health.
 
     private func backupHealthMetricsToPostgres() {
-        guard let supabaseAuth, !supabaseAuth.userId.isEmpty else { return }
-        let uid = supabaseAuth.userId
-        let accessToken = supabaseAuth.accessToken
+        guard let supabaseAuth else { return }
+
+        // Snapshot the metric arrays now (before any awaiting below) — they're
+        // @Published and could in principle change while the Task is suspended.
+        let stepsSnapshot = steps
+        let heartRateSnapshot = heartRate
+        let vo2MaxSnapshot = vo2Max
+        let hrvSnapshot = hrv
+        let weightLogSnapshot = weightLog
+        let walkingSpeedSnapshot = walkingSpeed
+        let exerciseMinutesSnapshot = exerciseMinutes
+        let dailyCarbsSnapshot = dailyCarbs
+        let dailyFatSnapshot = dailyFat
+        let dailyProteinSnapshot = dailyProtein
+        let bloodPressureSnapshot = bloodPressureReadings
+        let workoutsSnapshot = healthKitWorkouts
         let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let dateFmt: DateFormatter = {
             let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f
         }()
 
-        func rows(_ metrics: [DailyMetric], sampleType: String, unit: String) -> [[String: Any]] {
-            metrics.map { m in
+        Task {
+            await MainActor.run {
+                isSyncingToPostgres = true
+                postgresSyncError = nil
+            }
+
+            // loadHealthKit (which calls this) runs on the same foreground/launch
+            // event as HealthSyncRootView's own session-restore handler, with no
+            // ordering guarantee between the two — so this used to silently find
+            // supabaseAuth.userId still empty and bail out every time. Make the
+            // backup responsible for its own session instead of assuming some
+            // other, unrelated code path already restored it first.
+            //
+            // restoreSession() (not refreshSessionIfNeeded()) is the one that
+            // actually works here: refreshSessionIfNeeded() early-exits if
+            // accessToken is already empty — exactly the state on a cold
+            // launch, before anything has restored a session yet this run.
+            await supabaseAuth.restoreSession()
+            guard !supabaseAuth.userId.isEmpty else {
+                print("[Postgres] skipping health metrics backup — no Supabase session")
+                await MainActor.run {
+                    isSyncingToPostgres = false
+                    postgresSyncError = "No Supabase session"
+                }
+                return
+            }
+            let uid = supabaseAuth.userId
+            let accessToken = supabaseAuth.accessToken
+
+            func rows(_ metrics: [DailyMetric], sampleType: String, unit: String) -> [[String: Any]] {
+                metrics.map { m in
+                    [
+                        "user_id": uid,
+                        "sample_type": sampleType,
+                        "unit": unit,
+                        "metric_date": dateFmt.string(from: m.date),
+                        "total": m.value,
+                        "avg": m.value,
+                        "min": m.value,
+                        "max": m.value,
+                        "sample_count": 1,
+                        "app_version": appVersion,
+                    ]
+                }
+            }
+
+            let rawMetricRows =
+                rows(stepsSnapshot, sampleType: "steps", unit: "count") +
+                rows(heartRateSnapshot, sampleType: "resting_heart_rate", unit: "bpm") +
+                rows(vo2MaxSnapshot, sampleType: "vo2_max", unit: "ml/kg/min") +
+                rows(hrvSnapshot, sampleType: "hrv", unit: "ms") +
+                rows(weightLogSnapshot, sampleType: "weight", unit: "kg") +
+                rows(walkingSpeedSnapshot, sampleType: "walking_speed", unit: "km/h") +
+                rows(exerciseMinutesSnapshot, sampleType: "exercise_minutes", unit: "min") +
+                rows(dailyCarbsSnapshot, sampleType: "carbs", unit: "g") +
+                rows(dailyFatSnapshot, sampleType: "fat", unit: "g") +
+                rows(dailyProteinSnapshot, sampleType: "protein", unit: "g") +
+                rows(bloodPressureSnapshot.map { DailyMetric(date: $0.date, value: $0.systolic) }, sampleType: "blood_pressure_systolic", unit: "mmHg") +
+                rows(bloodPressureSnapshot.map { DailyMetric(date: $0.date, value: $0.diastolic) }, sampleType: "blood_pressure_diastolic", unit: "mmHg")
+
+            // Postgres rejects a single upsert statement that hits the same
+            // (user_id, sample_type, metric_date) conflict key twice (error
+            // 21000) — collapse same-day duplicates within one HealthKit
+            // array (e.g. more than one blood pressure reading in a day) down
+            // to one row per key, last one wins, before sending.
+            var deduped: [String: [String: Any]] = [:]
+            for row in rawMetricRows {
+                guard let sampleType = row["sample_type"] as? String,
+                      let metricDate = row["metric_date"] as? String
+                else { continue }
+                deduped["\(sampleType)|\(metricDate)"] = row
+            }
+            let allMetricRows = Array(deduped.values)
+
+            let workoutRows: [[String: Any]] = workoutsSnapshot.map { w in
                 [
+                    "activity_id": w.activityId,
                     "user_id": uid,
-                    "sample_type": sampleType,
-                    "unit": unit,
-                    "metric_date": dateFmt.string(from: m.date),
-                    "total": m.value,
-                    "avg": m.value,
-                    "min": m.value,
-                    "max": m.value,
-                    "sample_count": 1,
-                    "app_version": appVersion,
+                    "activity_ts": ISO8601DateFormatter().string(from: w.activityTs),
+                    "duration_s": Int(w.durationMin * 60),
+                    "distance_m": w.distanceKm * 1000,
+                    "avg_watts": Double(w.avgWatts),
+                    "p95_watts": Double(w.avgWatts) * 1.15,
+                    "max_watts": Double(w.avgWatts) * 1.3,
+                    "activity_type": w.activityType.rawValue,
                 ]
             }
-        }
 
-        let allMetricRows =
-            rows(steps, sampleType: "steps", unit: "count") +
-            rows(heartRate, sampleType: "resting_heart_rate", unit: "bpm") +
-            rows(vo2Max, sampleType: "vo2_max", unit: "ml/kg/min") +
-            rows(hrv, sampleType: "hrv", unit: "ms") +
-            rows(weightLog, sampleType: "weight", unit: "kg") +
-            rows(walkingSpeed, sampleType: "walking_speed", unit: "km/h") +
-            rows(exerciseMinutes, sampleType: "exercise_minutes", unit: "min") +
-            rows(dailyCarbs, sampleType: "carbs", unit: "g") +
-            rows(dailyFat, sampleType: "fat", unit: "g") +
-            rows(dailyProtein, sampleType: "protein", unit: "g") +
-            rows(bloodPressureReadings.map { DailyMetric(date: $0.date, value: $0.systolic) }, sampleType: "blood_pressure_systolic", unit: "mmHg") +
-            rows(bloodPressureReadings.map { DailyMetric(date: $0.date, value: $0.diastolic) }, sampleType: "blood_pressure_diastolic", unit: "mmHg")
+            print("[Postgres] backing up \(allMetricRows.count) health_daily_metrics row(s), \(workoutRows.count) workout row(s)")
+            var failure: String?
+            do {
+                try await PostgresClient(accessToken: accessToken).upsertMany(
+                    table: "health_daily_metrics",
+                    onConflict: "user_id,sample_type,metric_date",
+                    rows: allMetricRows
+                )
+                print("[Postgres] health_daily_metrics backup succeeded")
+            } catch {
+                print("[Postgres] health_daily_metrics backup failed: \(error)")
+                failure = "Health metrics: \(error.localizedDescription)"
+            }
+            do {
+                try await PostgresClient(accessToken: accessToken).upsertMany(
+                    table: "zwift_activity_summary",
+                    onConflict: "activity_id",
+                    rows: workoutRows
+                )
+            } catch {
+                print("[Postgres] zwift_activity_summary backup failed: \(error)")
+                failure = (failure.map { $0 + "; " } ?? "") + "Workouts: \(error.localizedDescription)"
+            }
 
-        let workoutRows: [[String: Any]] = healthKitWorkouts.map { w in
-            [
-                "activity_id": w.activityId,
-                "user_id": uid,
-                "activity_ts": ISO8601DateFormatter().string(from: w.activityTs),
-                "duration_s": Int(w.durationMin * 60),
-                "distance_m": w.distanceKm * 1000,
-                "avg_watts": Double(w.avgWatts),
-                "p95_watts": Double(w.avgWatts) * 1.15,
-                "max_watts": Double(w.avgWatts) * 1.3,
-                "activity_type": w.activityType.rawValue,
-            ]
-        }
-
-        Task {
-            try? await PostgresClient(accessToken: accessToken).upsertMany(
-                table: "health_daily_metrics",
-                onConflict: "user_id,sample_type,metric_date",
-                rows: allMetricRows
-            )
-            try? await PostgresClient(accessToken: accessToken).upsertMany(
-                table: "zwift_activity_summary",
-                onConflict: "activity_id",
-                rows: workoutRows
-            )
+            await MainActor.run {
+                isSyncingToPostgres = false
+                postgresSyncError = failure
+                if failure == nil {
+                    lastPostgresSyncDate = Date()
+                    lastPostgresSyncCount = allMetricRows.count + workoutRows.count
+                }
+            }
         }
     }
 

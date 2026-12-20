@@ -20,7 +20,7 @@ struct ShoppingListGenerator {
             guard let recipe = entry.recipe else { continue }
             let scale = servingScale(for: entry, recipe: recipe)
 
-            for ingredient in recipe.ingredients {
+            for ingredient in recipe.ingredients ?? [] {
                 let key = SuggestionEngine.normalize(ingredient.name) + "|" + ingredient.unit.rawValue
                 let scaledQuantity = ingredient.quantity.map { $0 * scale }
 

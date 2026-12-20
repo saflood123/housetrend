@@ -43,7 +43,7 @@ struct RecipeEditorView: View {
         _prepMinutes = State(initialValue: existing?.prepMinutes ?? 0)
         _cookMinutes = State(initialValue: existing?.cookMinutes ?? 0)
         _tagsText = State(initialValue: existing?.tags.joined(separator: ", ") ?? "")
-        let rows = existing?.ingredients.map {
+        let rows = existing?.ingredients?.map {
             EditableIngredient(
                 name: $0.name,
                 quantity: $0.quantity.map(RecipeIngredient.formatQuantity) ?? "",
@@ -160,7 +160,7 @@ struct RecipeEditorView: View {
             recipe.tags = tags
             recipe.steps = cleanedSteps
             recipe.imageData = imageData
-            for old in recipe.ingredients { context.delete(old) }
+            for old in recipe.ingredients ?? [] { context.delete(old) }
             recipe.ingredients = newIngredients
         } else {
             let recipe = Recipe(

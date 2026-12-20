@@ -14,7 +14,17 @@
 				<string>com.sflood.myDay.HealthSync</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>foodtrend</string>
+			</array>
+		</dict>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Used to scan barcodes and take photos of your fridge/pantry contents for the Food add-on.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Used to choose a photo of your fridge/pantry contents for the Food add-on.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

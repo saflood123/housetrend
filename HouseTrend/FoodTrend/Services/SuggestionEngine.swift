@@ -21,10 +21,10 @@ struct SuggestionEngine {
 
         return recipes
             .map { recipe -> RecipeSuggestion in
-                let missing = recipe.ingredients
+                let missing = (recipe.ingredients ?? [])
                     .filter { !have.contains(Self.normalize($0.name)) && !Self.isStaple($0.name) }
                     .map(\.name)
-                let total = recipe.ingredients.count
+                let total = (recipe.ingredients ?? []).count
                 return RecipeSuggestion(
                     recipe: recipe,
                     haveCount: total - missing.count,

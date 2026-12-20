@@ -26,7 +26,7 @@ struct RecipeDetailView: View {
             }
 
             Section("Ingredients") {
-                ForEach(recipe.ingredients) { ingredient in
+                ForEach(recipe.ingredients ?? []) { ingredient in
                     Text(ingredient.displayText)
                 }
             }

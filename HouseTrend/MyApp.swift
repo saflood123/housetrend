@@ -8,6 +8,7 @@ enum AppMode: String, CaseIterable, Identifiable {
     case buyToLet = "Buy to let"
     case health = "Health"
     case tasks = "Tasks/Reminders"
+    case food = "Food"
 
     var id: String { rawValue }
 
@@ -17,16 +18,17 @@ enum AppMode: String, CaseIterable, Identifiable {
         case .buyToLet: "building.2.fill"
         case .health: "heart.fill"
         case .tasks: "checkmark.circle.fill"
+        case .food: "fork.knife"
         }
     }
 
-    // The property-tracking modes map straight onto a PropertyCategory; Health and
-    // Tasks have no properties of their own, so they have none.
+    // The property-tracking modes map straight onto a PropertyCategory; Health,
+    // Tasks, and Food have no properties of their own, so they have none.
     var propertyCategory: PropertyCategory? {
         switch self {
         case .residential: .residential
         case .buyToLet: .buyToLet
-        case .health, .tasks: nil
+        case .health, .tasks, .food: nil
         }
     }
 
@@ -59,6 +61,8 @@ enum AppMode: String, CaseIterable, Identifiable {
 @main struct HouseTrendApp: App {
     let modelContainer: ModelContainer
     @State private var accountManager = AccountManager()
+    // Routes a shared/deep-linked recipe URL into the Food add-on's Recipes tab.
+    @State private var importRouter = ImportRouter()
     // Receives push device tokens for the Health add-on's social features.
     @UIApplicationDelegateAdaptor private var healthSyncAppDelegate: HealthSyncAppDelegate
     // Persisted so the mode picker only appears once; after that we remember the last choice.
@@ -66,7 +70,11 @@ enum AppMode: String, CaseIterable, Identifiable {
     @AppStorage("selectedPropertyCategoryRawValue") private var selectedModeRawValue: String?
 
     init() {
-        let schema = Schema([Property.self, Company.self, MaintenanceItem.self, AppSettings.self])
+        let schema = Schema([
+            Property.self, Company.self, MaintenanceItem.self, AppSettings.self,
+            Recipe.self, RecipeIngredient.self, PantryItem.self, MealPlanEntry.self,
+            FoodShoppingItem.self, CustomFood.self,
+        ])
         let configuration = ModelConfiguration(schema: schema, cloudKitDatabase: .automatic)
 
         do {
@@ -136,6 +144,8 @@ enum AppMode: String, CaseIterable, Identifiable {
                         HealthSyncRootView()
                     case .tasks:
                         TasksRootView()
+                    case .food:
+                        FoodTrendRootView()
                     }
                 } else {
                     ModeSelectionView { mode in
@@ -145,6 +155,11 @@ enum AppMode: String, CaseIterable, Identifiable {
             }
             .environment(\.selectedAppMode, selectedMode)
             .environment(accountManager)
+            .environment(importRouter)
+            .onOpenURL { importRouter.handle($0) }
+            .task {
+                SampleData.seedIfNeeded(modelContainer.mainContext)
+            }
         }
         .modelContainer(modelContainer)
     }

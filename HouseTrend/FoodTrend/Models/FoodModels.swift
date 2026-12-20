@@ -51,27 +51,34 @@ enum MealType: String, Codable, CaseIterable, Identifiable {
 
 @Model
 final class Recipe {
-    @Attribute(.unique) var id: UUID
-    var name: String
-    var summary: String
+    var id: UUID = UUID()
+    var name: String = ""
+    var summary: String = ""
     var imageData: Data?
     /// Remote image (e.g. Wikimedia Commons / TheMealDB) loaded on demand when
     /// there's no local `imageData`.
     var imageURL: String?
-    var servings: Int
-    var prepMinutes: Int
-    var cookMinutes: Int
-    var tags: [String]
-    var steps: [String]
-    var isFavorite: Bool
+    var servings: Int = 2
+    var prepMinutes: Int = 0
+    var cookMinutes: Int = 0
+    var tags: [String] = []
+    var steps: [String] = []
+    var isFavorite: Bool = false
     /// `true` when the user authored the recipe themselves.
-    var isUserCreated: Bool
+    var isUserCreated: Bool = false
     /// `true` when the recipe came from on-device AI generation.
-    var isGenerated: Bool
-    var createdAt: Date
+    var isGenerated: Bool = false
+    var createdAt: Date = Date.now
 
+    // CloudKit-synced SwiftData requires to-many relationships to be optional —
+    // callers read via `recipe.ingredients ?? []` rather than a non-optional array.
     @Relationship(deleteRule: .cascade, inverse: \RecipeIngredient.recipe)
-    var ingredients: [RecipeIngredient]
+    var ingredients: [RecipeIngredient]? = []
+
+    /// Inverse side of `MealPlanEntry.recipe` — CloudKit requires every
+    /// relationship to declare its inverse explicitly.
+    @Relationship(deleteRule: .nullify, inverse: \MealPlanEntry.recipe)
+    var mealPlanEntries: [MealPlanEntry]? = []
 
     init(
         id: UUID = UUID(),
@@ -112,9 +119,9 @@ final class Recipe {
 
 @Model
 final class RecipeIngredient {
-    var name: String
+    var name: String = ""
     var quantity: Double?
-    var unit: IngredientUnit
+    var unit: IngredientUnit = IngredientUnit.piece
     var recipe: Recipe?
 
     init(name: String, quantity: Double? = nil, unit: IngredientUnit = .piece) {
@@ -149,11 +156,11 @@ final class RecipeIngredient {
 
 @Model
 final class PantryItem {
-    @Attribute(.unique) var id: UUID
-    var name: String
+    var id: UUID = UUID()
+    var name: String = ""
     var quantity: Double?
-    var unit: IngredientUnit
-    var addedAt: Date
+    var unit: IngredientUnit = IngredientUnit.piece
+    var addedAt: Date = Date.now
 
     init(id: UUID = UUID(), name: String, quantity: Double? = nil, unit: IngredientUnit = .piece, addedAt: Date = .now) {
         self.id = id
@@ -169,10 +176,10 @@ final class PantryItem {
 /// A user-defined food added to the quick-add checklist, remembered per category.
 @Model
 final class CustomFood {
-    @Attribute(.unique) var id: UUID
-    var name: String
-    var category: String
-    var createdAt: Date
+    var id: UUID = UUID()
+    var name: String = ""
+    var category: String = ""
+    var createdAt: Date = Date.now
 
     init(id: UUID = UUID(), name: String, category: String, createdAt: Date = .now) {
         self.id = id
@@ -186,10 +193,10 @@ final class CustomFood {
 
 @Model
 final class MealPlanEntry {
-    @Attribute(.unique) var id: UUID
+    var id: UUID = UUID()
     /// Normalized to the start of the day.
-    var date: Date
-    var mealType: MealType
+    var date: Date = Date.now
+    var mealType: MealType = MealType.breakfast
     var recipe: Recipe?
     var servingsOverride: Int?
 
@@ -210,15 +217,15 @@ final class MealPlanEntry {
 
 @Model
 final class FoodShoppingItem {
-    @Attribute(.unique) var id: UUID
-    var name: String
+    var id: UUID = UUID()
+    var name: String = ""
     var quantity: Double?
-    var unit: IngredientUnit
-    var isChecked: Bool
+    var unit: IngredientUnit = IngredientUnit.piece
+    var isChecked: Bool = false
     /// `true` when the user added this by hand rather than it being generated
     /// from the meal plan.
-    var isManual: Bool
-    var sortIndex: Int
+    var isManual: Bool = false
+    var sortIndex: Int = 0
 
     init(id: UUID = UUID(), name: String, quantity: Double? = nil, unit: IngredientUnit = .piece, isChecked: Bool = false, isManual: Bool = false, sortIndex: Int = 0) {
         self.id = id

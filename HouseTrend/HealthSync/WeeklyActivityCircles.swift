@@ -580,17 +580,15 @@ private struct ActivityDetailSheet: View {
                 // Gym sessions
                 ForEach(gymSessions) { session in
                     Section {
-                        if session.durationMin > 0 {
-                            HStack {
-                                Image(systemName: "clock")
-                                    .foregroundStyle(.secondary)
-                                Text("Duration")
-                                Spacer()
-                                Text(formatDuration(session.durationMin))
-                                    .fontWeight(.medium)
-                            }
-                            .font(.subheadline)
+                        HStack {
+                            Image(systemName: "clock")
+                                .foregroundStyle(.secondary)
+                            Text("Duration")
+                            Spacer()
+                            Text(formatDuration(session.durationMin))
+                                .fontWeight(.medium)
                         }
+                        .font(.subheadline)
                         ForEach(session.exercises) { exercise in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(exercise.name)

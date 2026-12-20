@@ -4,21 +4,15 @@ import UserNotifications
 
 /// Singleton that handles local notification permission and delivery for
 /// health target achievements. All methods are safe to call from any thread.
-final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
+final class NotificationManager: NSObject {
 
     static let shared = NotificationManager()
 
     private override init() {
         super.init()
-        UNUserNotificationCenter.current().delegate = self
-    }
-
-    // MARK: - UNUserNotificationCenterDelegate
-
-    func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                willPresent notification: UNNotification,
-                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        completionHandler([.banner, .sound])
+        // willPresent (banner+sound) is handled by the single, app-wide
+        // AppNotificationDelegate set at launch — only one delegate can be
+        // registered per process, so this no longer self-assigns.
     }
 
     // MARK: - Permission

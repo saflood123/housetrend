@@ -153,3 +153,20 @@ alter table app_dev_tasks enable row level security;
 drop policy if exists "app_dev_tasks_owner" on app_dev_tasks;
 create policy "app_dev_tasks_owner" on app_dev_tasks
     for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- MARK: - Shopping list (Tasks module)
+
+create table if not exists app_shopping_list (
+    id          uuid primary key default gen_random_uuid(),
+    user_id     uuid not null references auth.users(id),
+    name        text not null,
+    is_checked  boolean not null default false,
+    created_at  timestamptz not null default now(),
+    updated_at  timestamptz not null default now()
+);
+
+alter table app_shopping_list enable row level security;
+
+drop policy if exists "app_shopping_list_owner" on app_shopping_list;
+create policy "app_shopping_list_owner" on app_shopping_list
+    for all using (auth.uid() = user_id) with check (auth.uid() = user_id);

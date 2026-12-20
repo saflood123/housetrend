@@ -77,6 +77,9 @@ enum AppMode: String, CaseIterable, Identifiable {
 
         AppMode.applyNewUserAddOnDefaultIfNeeded()
 
+        AppNotificationDelegate.shared.activate()
+        TaskNotificationScheduler.registerNotificationCategories()
+
         let context = ModelContext(modelContainer)
         LegacyMigration.migrateIfNeeded(context: context)
         CategoryMigration.migrateIfNeeded(context: context)

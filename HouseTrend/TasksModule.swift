@@ -50,6 +50,13 @@ struct UserTask: Identifiable, Codable {
     }
 }
 
+struct ShoppingItem: Identifiable, Codable {
+    var id: UUID = UUID()
+    var name: String
+    var isChecked: Bool = false
+    var createdAt: Date = Date()
+}
+
 @MainActor
 final class TasksViewModel: ObservableObject {
     @Published var tasks: [UserTask] = []
@@ -58,6 +65,9 @@ final class TasksViewModel: ObservableObject {
     /// the Cashflow side's own Reminders feature), just persisted under this
     /// module's own key instead of inside AppSettings.
     @Published var reminders: [Reminder] = []
+    /// Synced to Supabase's `app_shopping_list` table, same best-effort pattern as
+    /// `tasks` below. A plain flat checklist, no categories.
+    @Published var shoppingItems: [ShoppingItem] = []
 
     /// Set by TasksRootView once it has a (possibly-restored) Supabase session.
     /// Best-effort, silent background sync — if there's no session yet, `save()`
@@ -66,11 +76,55 @@ final class TasksViewModel: ObservableObject {
 
     private let tasksKey = "standaloneTasks"
     private let remindersKey = "standaloneReminders"
+    private let shoppingListKey = "standaloneShoppingList"
     private let migratedFlagKey = "standaloneTasksMigratedFromHealthSync"
 
     init() {
         load()
         migrateFromHealthSyncIfNeeded()
+        NotificationCenter.default.addObserver(
+            forName: Self.remindersChangedExternallyNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.load()
+        }
+    }
+
+    // MARK: - External reminder deletion (from a notification's "Done" action)
+
+    static let remindersChangedExternallyNotification = Notification.Name("remindersChangedExternally")
+    private static let remindersStorageKey = "standaloneReminders"
+
+    /// Called from AppNotificationDelegate when a one-time reminder's "Done" action is
+    /// tapped. Mutates storage directly rather than going through a live TasksViewModel
+    /// instance — the delegate is a singleton with no reference to one, since
+    /// TasksViewModel is a @StateObject created fresh per TasksRootView, not a
+    /// reachable singleton itself. Posts remindersChangedExternallyNotification
+    /// afterward so any currently-live instance picks up the change.
+    static func deleteOneTimeReminderIfDone(notificationIdentifier: String) {
+        guard let uuid = reminderID(fromNotificationIdentifier: notificationIdentifier),
+              let data = UserDefaults.standard.data(forKey: remindersStorageKey),
+              var reminders = try? JSONDecoder().decode([Reminder].self, from: data),
+              let index = reminders.firstIndex(where: { $0.id == uuid }),
+              !reminders[index].isRepeating
+        else { return }
+
+        let removed = reminders.remove(at: index)
+        TaskNotificationScheduler.cancelReminder(for: removed)
+        if let encoded = try? JSONEncoder().encode(reminders) {
+            UserDefaults.standard.set(encoded, forKey: remindersStorageKey)
+        }
+        NotificationCenter.default.post(name: remindersChangedExternallyNotification, object: nil)
+    }
+
+    /// Notification identifiers are "reminder-<uuid>-<suffix>" (suffix is "once" or a
+    /// weekday number) — a UUID's string form is always exactly 36 characters, so it
+    /// can be extracted reliably even though it itself contains hyphens.
+    private static func reminderID(fromNotificationIdentifier identifier: String) -> UUID? {
+        let prefix = "reminder-"
+        guard identifier.hasPrefix(prefix) else { return nil }
+        let afterPrefix = identifier.dropFirst(prefix.count)
+        guard afterPrefix.count >= 36 else { return nil }
+        return UUID(uuidString: String(afterPrefix.prefix(36)))
     }
 
     func load() {
@@ -82,7 +136,76 @@ final class TasksViewModel: ObservableObject {
            let decoded = try? JSONDecoder().decode([Reminder].self, from: data) {
             reminders = decoded
         }
+        if let data = UserDefaults.standard.data(forKey: shoppingListKey),
+           let decoded = try? JSONDecoder().decode([ShoppingItem].self, from: data) {
+            shoppingItems = decoded
+        }
     }
+
+    // MARK: - Shopping List
+
+    func addShoppingItem(name: String) {
+        shoppingItems.append(ShoppingItem(name: name))
+        saveShoppingList()
+    }
+
+    func toggleShoppingItem(id: UUID) {
+        if let idx = shoppingItems.firstIndex(where: { $0.id == id }) {
+            shoppingItems[idx].isChecked.toggle()
+            saveShoppingList()
+        }
+    }
+
+    func deleteShoppingItem(id: UUID) {
+        shoppingItems.removeAll { $0.id == id }
+        saveShoppingList()
+    }
+
+    private func saveShoppingList() {
+        if let data = try? JSONEncoder().encode(shoppingItems) {
+            UserDefaults.standard.set(data, forKey: shoppingListKey)
+        }
+        autoSyncShoppingListToSupabase()
+    }
+
+    /// Same fire-and-forget pattern as `autoSyncToSupabase()` for tasks — no-ops
+    /// silently if there's no active Supabase session.
+    func autoSyncShoppingListToSupabase() {
+        guard let supabaseAuth, !supabaseAuth.userId.isEmpty else { return }
+        let userId = supabaseAuth.userId
+        let accessToken = supabaseAuth.accessToken
+        Task {
+            _ = await syncShoppingListToSupabase(userId: userId, accessToken: accessToken)
+        }
+    }
+
+    /// Pushes every local shopping item up to the `app_shopping_list` Supabase
+    /// table, mirroring `syncToSupabase(userId:accessToken:)` for tasks.
+    func syncShoppingListToSupabase(userId: String, accessToken: String) async -> Bool {
+        guard !userId.isEmpty, !shoppingItems.isEmpty else { return false }
+        let rows: [[String: Any]] = shoppingItems.map { item in
+            [
+                "id": item.id.uuidString,
+                "user_id": userId,
+                "name": item.name,
+                "is_checked": item.isChecked,
+            ]
+        }
+        do {
+            try await PostgresClient(accessToken: accessToken).upsertMany(
+                table: "app_shopping_list",
+                onConflict: "id",
+                rows: rows
+            )
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    /// Deliberately no Supabase delete here, unlike tasks' `deleteFromSupabase` —
+    /// deleting a shopping item locally (e.g. clearing a checked-off item) should
+    /// leave its row in `app_shopping_list` alone, not remove it remotely.
 
     /// One-time pickup of tasks left behind in UserDefaults under the Health add-on's
     /// old per-user key ("tasks_<userId>") from before the Tasks module was split out
@@ -336,6 +459,7 @@ final class TasksViewModel: ObservableObject {
 private enum TasksSection: String, CaseIterable {
     case tasks = "Tasks"
     case reminders = "Reminders"
+    case shoppingList = "Shopping List"
 }
 
 struct TasksRootView: View {
@@ -347,7 +471,9 @@ struct TasksRootView: View {
     @State private var newTaskCategory = ""
     @State private var timerSheetTask: UserTask? = nil
     @State private var categoryEditTask: UserTask? = nil
+    @State private var showCategoryList = false
     @State private var selectedSection: TasksSection = .tasks
+    @State private var newShoppingItemName = ""
     @FocusState private var isTextFieldFocused: Bool
 
     private static let uncategorizedLabel = "Other"
@@ -400,6 +526,12 @@ struct TasksRootView: View {
         viewModel.updateReminder(reminder)
     }
 
+    /// A one-time reminder "disappears" from the list once its date has passed —
+    /// non-destructive (the data stays, just hidden), repeating reminders never match.
+    private func isPastOneTime(_ reminder: Reminder) -> Bool {
+        !reminder.isRepeating && reminder.oneTimeDate < Calendar.current.startOfDay(for: .now)
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -436,13 +568,31 @@ struct TasksRootView: View {
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         if !existingCategories.isEmpty {
-                            Menu {
-                                ForEach(existingCategories, id: \.self) { category in
-                                    Button(category) { newTaskCategory = category }
-                                }
+                            Button {
+                                withAnimation { showCategoryList.toggle() }
                             } label: {
-                                Image(systemName: "chevron.down.circle")
-                                    .foregroundStyle(.secondary)
+                                Image(systemName: showCategoryList ? "chevron.up.circle.fill" : "chevron.down.circle.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(.indigo)
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                    if showCategoryList {
+                        ForEach(existingCategories, id: \.self) { category in
+                            Button {
+                                newTaskCategory = category
+                                withAnimation { showCategoryList = false }
+                            } label: {
+                                HStack {
+                                    Text(category)
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    if category == newTaskCategory {
+                                        Image(systemName: "checkmark")
+                                            .foregroundStyle(.indigo)
+                                    }
+                                }
                             }
                         }
                     }
@@ -483,34 +633,44 @@ struct TasksRootView: View {
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(Array(viewModel.reminders.enumerated()), id: \.element.id) { index, reminder in
+                            if !isPastOneTime(reminder) {
                             VStack(alignment: .leading, spacing: 8) {
                                 TextField("Title (e.g. School run)", text: reminderBinding(at: index).title)
                                     .font(.subheadline.weight(.semibold))
                                 DatePicker("Time", selection: reminderBinding(at: index).time, displayedComponents: .hourAndMinute)
-                                Text("Repeats on — tap a day to turn it on or off")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                HStack(spacing: 6) {
-                                    ForEach(1...7, id: \.self) { weekday in
-                                        let isOn = reminder.activeWeekdays.contains(weekday)
-                                        Button {
-                                            toggleWeekday(weekday, at: index)
-                                        } label: {
-                                            Text(Self.weekdaySymbols[weekday - 1])
-                                                .font(.caption.weight(.bold))
-                                                .frame(width: 32, height: 32)
-                                                .background(isOn ? Color.indigo : Color.clear, in: Circle())
-                                                .overlay(
-                                                    Circle().strokeBorder(isOn ? Color.clear : Color.secondary.opacity(0.5), lineWidth: 1.5)
-                                                )
-                                                .foregroundStyle(isOn ? .white : .secondary)
+                                Toggle("Repeats", isOn: reminderBinding(at: index).isRepeating)
+                                if reminder.isRepeating {
+                                    Text("Repeats on — tap a day to turn it on or off")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                    HStack(spacing: 6) {
+                                        ForEach(1...7, id: \.self) { weekday in
+                                            let isOn = reminder.activeWeekdays.contains(weekday)
+                                            Button {
+                                                toggleWeekday(weekday, at: index)
+                                            } label: {
+                                                Text(Self.weekdaySymbols[weekday - 1])
+                                                    .font(.caption.weight(.bold))
+                                                    .frame(width: 32, height: 32)
+                                                    .background(isOn ? Color.indigo : Color.clear, in: Circle())
+                                                    .overlay(
+                                                        Circle().strokeBorder(isOn ? Color.clear : Color.secondary.opacity(0.5), lineWidth: 1.5)
+                                                    )
+                                                    .foregroundStyle(isOn ? .white : .secondary)
+                                            }
+                                            .buttonStyle(.plain)
                                         }
-                                        .buttonStyle(.plain)
                                     }
+                                } else {
+                                    DatePicker("Date", selection: reminderBinding(at: index).oneTimeDate, in: Date()..., displayedComponents: .date)
+                                    Text("Fires once on that date, then disappears from this list.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
                                 }
                                 Toggle("Enabled", isOn: reminderBinding(at: index).isActive)
                             }
                             .padding(.vertical, 4)
+                            }
                         }
                         .onDelete { offsets in
                             for index in offsets {
@@ -530,6 +690,55 @@ struct TasksRootView: View {
                     Text("Repeats at the chosen time on every selected day.")
                 }
                 } // selectedSection == .reminders
+
+                if selectedSection == .shoppingList {
+                Section {
+                    HStack {
+                        TextField("Add an item...", text: $newShoppingItemName)
+                            .textInputAutocapitalization(.sentences)
+                            .onSubmit { addShoppingItem() }
+                        Button { addShoppingItem() } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(.indigo)
+                        }
+                        .disabled(newShoppingItemName.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }
+                }
+
+                if viewModel.shoppingItems.isEmpty {
+                    Section {
+                        Text("Add items to your shopping list.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                } else {
+                    Section {
+                        ForEach(viewModel.shoppingItems) { item in
+                            HStack(spacing: 10) {
+                                Button {
+                                    withAnimation { viewModel.toggleShoppingItem(id: item.id) }
+                                } label: {
+                                    Image(systemName: item.isChecked ? "checkmark.circle.fill" : "circle")
+                                        .foregroundStyle(item.isChecked ? .green : .indigo)
+                                }
+                                .buttonStyle(.plain)
+
+                                Text(item.name)
+                                    .foregroundStyle(item.isChecked ? .secondary : .primary)
+                                    .strikethrough(item.isChecked)
+                            }
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) {
+                                    viewModel.deleteShoppingItem(id: item.id)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
+                        }
+                    }
+                }
+                } // selectedSection == .shoppingList
             }
             .navigationTitle("Tasks/Reminders")
             .toolbar {
@@ -557,6 +766,7 @@ struct TasksRootView: View {
             .task {
                 await supabaseAuth.restoreSession()
                 viewModel.autoSyncToSupabase()
+                viewModel.autoSyncShoppingListToSupabase()
             }
         }
     }
@@ -607,6 +817,13 @@ struct TasksRootView: View {
         newTaskTitle = ""
         newTaskCategory = ""
         isTextFieldFocused = true
+    }
+
+    private func addShoppingItem() {
+        let trimmed = newShoppingItemName.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        viewModel.addShoppingItem(name: trimmed)
+        newShoppingItemName = ""
     }
 
     /// Shows a tappable timer icon for a task with no active timer, a live

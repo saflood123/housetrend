@@ -81,6 +81,43 @@ struct Reminder: Identifiable, Codable, Equatable {
     // Calendar.Component.weekday values: 1 = Sunday ... 7 = Saturday.
     var activeWeekdays: Set<Int> = Set(1...7)
     var isActive = true
+    // When false, oneTimeDate is used instead of activeWeekdays — a single
+    // notification on that specific date, not a recurring weekly one.
+    var isRepeating = true
+    var oneTimeDate: Date = .now
+
+    init(
+        id: UUID = UUID(),
+        title: String = "",
+        time: Date = .now,
+        activeWeekdays: Set<Int> = Set(1...7),
+        isActive: Bool = true,
+        isRepeating: Bool = true,
+        oneTimeDate: Date = .now
+    ) {
+        self.id = id
+        self.title = title
+        self.time = time
+        self.activeWeekdays = activeWeekdays
+        self.isActive = isActive
+        self.isRepeating = isRepeating
+        self.oneTimeDate = oneTimeDate
+    }
+
+    // Custom decoding so reminders saved before isRepeating/oneTimeDate existed don't
+    // crash on launch — Codable's synthesized decoder treats every non-optional field
+    // as required even when it has a default value, so missing keys have to be
+    // handled explicitly here instead (same pattern as Insurance/MeterReading above).
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        title = try container.decode(String.self, forKey: .title)
+        time = try container.decode(Date.self, forKey: .time)
+        activeWeekdays = try container.decode(Set<Int>.self, forKey: .activeWeekdays)
+        isActive = try container.decode(Bool.self, forKey: .isActive)
+        isRepeating = try container.decodeIfPresent(Bool.self, forKey: .isRepeating) ?? true
+        oneTimeDate = try container.decodeIfPresent(Date.self, forKey: .oneTimeDate) ?? .now
+    }
 }
 
 // A personal insurance policy (home, pet, travel, etc.) tracked in its own section of the

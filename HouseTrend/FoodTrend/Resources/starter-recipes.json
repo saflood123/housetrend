@@ -1,0 +1,4601 @@
+[
+  {
+    "name": "Classic Scrambled Eggs",
+    "summary": "Soft, buttery scrambled eggs in minutes.",
+    "servings": 2,
+    "prepMinutes": 2,
+    "cookMinutes": 5,
+    "tags": [
+      "Breakfast",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Beat the eggs with a pinch of salt.",
+      "Melt butter in a non-stick pan over low heat.",
+      "Add eggs and stir gently until just set.",
+      "Serve immediately."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": null,
+        "unit": "toTaste"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/000-classic-scrambled-eggs.jpg"
+  },
+  {
+    "name": "Tomato Pasta",
+    "summary": "A simple weeknight pasta with a garlicky tomato sauce.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Boil the pasta in salted water until al dente.",
+      "Gently fry garlic in olive oil.",
+      "Add tomatoes and simmer for 10 minutes.",
+      "Toss with drained pasta and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/001-tomato-pasta.jpg"
+  },
+  {
+    "name": "Chicken Stir-Fry",
+    "summary": "Fast, colourful stir-fry with a soy-ginger glaze.",
+    "servings": 3,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Healthy"
+    ],
+    "steps": [
+      "Slice the chicken and vegetables.",
+      "Sear the chicken in a hot wok until golden.",
+      "Add vegetables, garlic and ginger; stir-fry briefly.",
+      "Add soy sauce and toss to coat."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 3,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Ginger",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/002-chicken-stir-fry.jpg"
+  },
+  {
+    "name": "Greek Salad",
+    "summary": "Crisp cucumber, tomato and feta with olive oil.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "No-cook",
+      "Healthy",
+      "Greek"
+    ],
+    "steps": [
+      "Chop the cucumber and tomatoes.",
+      "Combine with olives and crumbled feta.",
+      "Dress with olive oil and a pinch of salt."
+    ],
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Feta",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/003-greek-salad.jpg"
+  },
+  {
+    "name": "Banana Oat Pancakes",
+    "summary": "Fluffy flour-free pancakes from pantry staples.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "tags": [
+      "Breakfast",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Mash the bananas and whisk in the eggs.",
+      "Stir in the oats and let sit for 5 minutes.",
+      "Cook spoonfuls in a buttered pan until golden on both sides."
+    ],
+    "ingredients": [
+      {
+        "name": "Banana",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Oats",
+        "quantity": 100,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/004-banana-oat-pancakes.jpg"
+  },
+  {
+    "name": "Lentil Soup",
+    "summary": "Hearty, warming lentil soup with carrots.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Batch",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion and carrot in olive oil.",
+      "Add lentils and stock; simmer until tender.",
+      "Season to taste and blend lightly if desired."
+    ],
+    "ingredients": [
+      {
+        "name": "Red lentils",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/005-lentil-soup.jpg"
+  },
+  {
+    "name": "Grilled Cheese",
+    "summary": "Golden, crisp and gooey in under ten minutes.",
+    "servings": 1,
+    "prepMinutes": 2,
+    "cookMinutes": 6,
+    "tags": [
+      "Lunch",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Butter the outsides of the bread.",
+      "Fill with cheese and grill over medium heat.",
+      "Flip once golden and crisp on both sides."
+    ],
+    "ingredients": [
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 60,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/006-grilled-cheese.jpg"
+  },
+  {
+    "name": "Veggie Fried Rice",
+    "summary": "A great way to use up leftover rice and odds and ends.",
+    "servings": 2,
+    "prepMinutes": 8,
+    "cookMinutes": 10,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Scramble the eggs and set aside.",
+      "Stir-fry the vegetables in a hot pan.",
+      "Add the rice and soy sauce; toss well.",
+      "Fold the eggs back through and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Cooked rice",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peas",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/007-veggie-fried-rice.jpg"
+  },
+  {
+    "name": "Cheese Omelette",
+    "summary": "A fluffy folded omelette with melted cheese.",
+    "servings": 1,
+    "prepMinutes": 2,
+    "cookMinutes": 5,
+    "tags": [
+      "Breakfast",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Beat the eggs with a pinch of salt.",
+      "Pour into a buttered pan over medium heat.",
+      "Scatter cheese over one half as it sets, then fold and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 50,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/008-cheese-omelette.jpg"
+  },
+  {
+    "name": "Beans on Toast",
+    "summary": "The classic quick comfort lunch.",
+    "servings": 1,
+    "prepMinutes": 1,
+    "cookMinutes": 5,
+    "tags": [
+      "Lunch",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Warm the beans in a small pan.",
+      "Toast and butter the bread.",
+      "Spoon the beans over the toast."
+    ],
+    "ingredients": [
+      {
+        "name": "Beans",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/009-beans-on-toast.jpg"
+  },
+  {
+    "name": "Garlic Butter Rice",
+    "summary": "Simple, savoury rice that goes with anything.",
+    "servings": 2,
+    "prepMinutes": 2,
+    "cookMinutes": 15,
+    "tags": [
+      "Side",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Cook the rice in salted water until tender.",
+      "Gently fry the garlic in butter.",
+      "Fold the garlic butter through the drained rice."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/010-garlic-butter-rice.jpg"
+  },
+  {
+    "name": "Tuna Pasta",
+    "summary": "Store-cupboard pasta ready in minutes.",
+    "servings": 2,
+    "prepMinutes": 3,
+    "cookMinutes": 12,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Italian"
+    ],
+    "steps": [
+      "Boil the pasta until al dente.",
+      "Flake the tuna and stir through with sweetcorn.",
+      "Toss with the drained pasta and season."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Tuna",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Sweetcorn",
+        "quantity": 100,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/011-tuna-pasta.jpg"
+  },
+  {
+    "name": "Cheesy Jacket Potato",
+    "summary": "Crispy-skinned baked potato loaded with cheese.",
+    "servings": 1,
+    "prepMinutes": 3,
+    "cookMinutes": 60,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "Family"
+    ],
+    "steps": [
+      "Prick the potato and bake until soft.",
+      "Split open and add butter.",
+      "Top with grated cheese and let it melt."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 60,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/012-cheesy-jacket-potato.jpg"
+  },
+  {
+    "name": "Chicken Fried Rice",
+    "summary": "A satisfying one-pan dinner from leftover rice.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Family"
+    ],
+    "steps": [
+      "Scramble the eggs and set aside.",
+      "Fry the chicken until cooked through.",
+      "Add rice, peas and soy sauce, then fold the eggs back in."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Chicken",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peas",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/013-chicken-fried-rice.jpg"
+  },
+  {
+    "name": "Simple Pancakes",
+    "summary": "Thin, foldable pancakes from three basics.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "tags": [
+      "Breakfast",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Whisk the flour, eggs and milk into a smooth batter.",
+      "Pour a thin layer into a hot buttered pan.",
+      "Cook until golden, flip, and repeat."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Milk",
+        "quantity": 300,
+        "unit": "milliliter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/014-simple-pancakes.jpg"
+  },
+  {
+    "name": "French Toast",
+    "summary": "Eggy fried bread, sweet or savoury.",
+    "servings": 2,
+    "prepMinutes": 3,
+    "cookMinutes": 8,
+    "tags": [
+      "Breakfast",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Beat the eggs with the milk.",
+      "Soak the bread slices in the mixture.",
+      "Fry in butter until golden on both sides."
+    ],
+    "ingredients": [
+      {
+        "name": "Bread",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Milk",
+        "quantity": 100,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/015-french-toast.jpg"
+  },
+  {
+    "name": "Hummus",
+    "summary": "Smooth chickpea dip with garlic and lemon.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "tags": [
+      "Snack",
+      "Vegetarian",
+      "No-cook",
+      "Healthy"
+    ],
+    "steps": [
+      "Blend the chickpeas with garlic and lemon juice.",
+      "Loosen with olive oil until smooth.",
+      "Season to taste."
+    ],
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 3,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/016-hummus.jpg"
+  },
+  {
+    "name": "Vegetable Soup",
+    "summary": "A clear-out-the-veg-drawer warming soup.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Batch",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion in a little oil.",
+      "Add carrot and potato with the stock.",
+      "Simmer until tender and season."
+    ],
+    "ingredients": [
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/017-vegetable-soup.jpg"
+  },
+  {
+    "name": "Mac and Cheese",
+    "summary": "Creamy baked pasta the whole family loves.",
+    "servings": 3,
+    "prepMinutes": 8,
+    "cookMinutes": 20,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Family"
+    ],
+    "steps": [
+      "Cook the pasta until just tender.",
+      "Make a simple cheese sauce with butter, milk and cheese.",
+      "Combine and warm through until gooey."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 300,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/018-mac-and-cheese.jpg"
+  },
+  {
+    "name": "Lemon Garlic Chicken",
+    "summary": "Juicy pan-fried chicken with a bright glaze.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "tags": [
+      "Dinner"
+    ],
+    "steps": [
+      "Season the chicken and sear in olive oil.",
+      "Add garlic and a squeeze of lemon.",
+      "Cook through and spoon over the pan juices."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/019-lemon-garlic-chicken.jpg"
+  },
+  {
+    "name": "Potato Wedges",
+    "summary": "Crispy oven wedges with a hint of paprika.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 35,
+    "tags": [
+      "Side",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Cut the potatoes into wedges.",
+      "Toss with olive oil and paprika.",
+      "Roast until golden and crisp."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 1,
+        "unit": "teaspoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/020-potato-wedges.jpg"
+  },
+  {
+    "name": "Caprese Salad",
+    "summary": "Tomato, mozzarella and basil with olive oil.",
+    "servings": 2,
+    "prepMinutes": 8,
+    "cookMinutes": 0,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "No-cook",
+      "Healthy",
+      "Italian"
+    ],
+    "steps": [
+      "Slice the tomatoes and mozzarella.",
+      "Layer with torn basil.",
+      "Drizzle with olive oil and season."
+    ],
+    "ingredients": [
+      {
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Mozzarella",
+        "quantity": 125,
+        "unit": "gram"
+      },
+      {
+        "name": "Basil",
+        "quantity": null,
+        "unit": "toTaste"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/021-caprese-salad.jpg"
+  },
+  {
+    "name": "Egg Fried Noodles",
+    "summary": "Fast noodles tossed with egg and soy.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Cook the noodles and drain.",
+      "Scramble the eggs in a hot pan.",
+      "Add noodles, peas and soy sauce; toss to combine."
+    ],
+    "ingredients": [
+      {
+        "name": "Noodles",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peas",
+        "quantity": 80,
+        "unit": "gram"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/022-egg-fried-noodles.jpg"
+  },
+  {
+    "name": "Tomato & Onion Omelette",
+    "summary": "A savoury omelette with soft tomato and onion.",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 6,
+    "tags": [
+      "Breakfast",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Soften the onion and tomato in a little oil.",
+      "Pour over the beaten eggs.",
+      "Cook until set and fold."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/023-tomato-onion-omelette.jpg"
+  },
+  {
+    "name": "Bangers and Mash",
+    "summary": "Sausages with buttery mash and onions.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Dinner",
+      "British",
+      "Family"
+    ],
+    "steps": [
+      "Grill or fry the sausages until browned.",
+      "Boil the potatoes, then mash with butter.",
+      "Soften the onions and pile everything together."
+    ],
+    "ingredients": [
+      {
+        "name": "Sausages",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/024-bangers-and-mash.jpg"
+  },
+  {
+    "name": "Cottage Pie",
+    "summary": "Beef mince topped with golden mashed potato.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 45,
+    "tags": [
+      "Dinner",
+      "British",
+      "Batch",
+      "Family"
+    ],
+    "steps": [
+      "Brown the beef mince with onion and carrot.",
+      "Simmer with a splash of stock until rich.",
+      "Top with mash and bake until golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Beef mince",
+        "quantity": 500,
+        "unit": "gram"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/025-cottage-pie.jpg"
+  },
+  {
+    "name": "Shepherd's Pie",
+    "summary": "Lamb mince under a fluffy potato crust.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 45,
+    "tags": [
+      "Dinner",
+      "British",
+      "Batch",
+      "Family"
+    ],
+    "steps": [
+      "Brown the lamb mince with onion and carrot.",
+      "Simmer with stock until thickened.",
+      "Spread mash over the top and bake."
+    ],
+    "ingredients": [
+      {
+        "name": "Lamb mince",
+        "quantity": 500,
+        "unit": "gram"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/026-shepherd-s-pie.jpg"
+  },
+  {
+    "name": "Toad in the Hole",
+    "summary": "Sausages baked in a crisp Yorkshire batter.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 35,
+    "tags": [
+      "Dinner",
+      "British",
+      "Family"
+    ],
+    "steps": [
+      "Whisk the flour, eggs and milk into a batter and rest it.",
+      "Brown the sausages in a hot roasting tin with a little oil.",
+      "Pour over the batter and bake until puffed and golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Sausages",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "Flour",
+        "quantity": 125,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Milk",
+        "quantity": 250,
+        "unit": "milliliter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/027-toad-in-the-hole.jpg"
+  },
+  {
+    "name": "Cauliflower Cheese",
+    "summary": "Tender cauliflower in a creamy cheese sauce.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Side",
+      "Vegetarian",
+      "British",
+      "Family"
+    ],
+    "steps": [
+      "Boil the cauliflower until just tender.",
+      "Make a cheese sauce with butter, milk and cheese.",
+      "Pour over and bake until bubbling."
+    ],
+    "ingredients": [
+      {
+        "name": "Cauliflower",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 300,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/028-cauliflower-cheese.jpg"
+  },
+  {
+    "name": "Leek and Potato Soup",
+    "summary": "Silky, warming soup from a few humble veg.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "British",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the leek and onion in butter.",
+      "Add potato and stock; simmer until tender.",
+      "Blend until smooth and season."
+    ],
+    "ingredients": [
+      {
+        "name": "Leek",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/029-leek-and-potato-soup.jpg"
+  },
+  {
+    "name": "Bubble and Squeak",
+    "summary": "Crispy fried leftover potato and cabbage.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 15,
+    "tags": [
+      "Breakfast",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Mash the potato and mix with chopped cabbage and onion.",
+      "Press into a hot buttered pan.",
+      "Fry until crisp and golden on both sides."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/030-bubble-and-squeak.jpg"
+  },
+  {
+    "name": "Welsh Rarebit",
+    "summary": "Posh cheese on toast with a savoury kick.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 8,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Melt the cheese with a splash of milk into a thick sauce.",
+      "Spread over toasted bread.",
+      "Grill until bubbling and golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 50,
+        "unit": "milliliter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/031-welsh-rarebit.jpg"
+  },
+  {
+    "name": "Egg and Chips",
+    "summary": "A proper teatime plate of chips and fried eggs.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "British",
+      "Quick"
+    ],
+    "steps": [
+      "Cut the potatoes into chips and roast with oil until crisp.",
+      "Fry the eggs to your liking.",
+      "Serve the eggs on top of the chips."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/032-egg-and-chips.jpg"
+  },
+  {
+    "name": "Jacket Potato with Tuna",
+    "summary": "Baked potato topped with creamy tuna mayo.",
+    "servings": 1,
+    "prepMinutes": 3,
+    "cookMinutes": 60,
+    "tags": [
+      "Lunch",
+      "British"
+    ],
+    "steps": [
+      "Bake the potato until soft.",
+      "Mix the tuna with mayonnaise.",
+      "Split the potato and pile the tuna on top."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tuna",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Mayonnaise",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/033-jacket-potato-with-tuna.jpg"
+  },
+  {
+    "name": "Pea and Ham Soup",
+    "summary": "A thick, comforting soup from storecupboard peas.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Lunch",
+      "British",
+      "Batch",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion in a little butter.",
+      "Add peas, ham and stock; simmer until tender.",
+      "Blend lightly and season."
+    ],
+    "ingredients": [
+      {
+        "name": "Peas",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Ham",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/034-pea-and-ham-soup.jpg"
+  },
+  {
+    "name": "Fish Pie",
+    "summary": "Flaky fish in a creamy sauce under mash.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "British",
+      "Family"
+    ],
+    "steps": [
+      "Poach the fish in the milk, then flake.",
+      "Make a simple sauce and fold the fish through.",
+      "Top with mash and bake until golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Fish",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Milk",
+        "quantity": 300,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/035-fish-pie.jpg"
+  },
+  {
+    "name": "Corned Beef Hash",
+    "summary": "Fried potato and onion with corned beef.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "tags": [
+      "Dinner",
+      "British"
+    ],
+    "steps": [
+      "Par-boil and dice the potatoes.",
+      "Fry with onion until golden.",
+      "Stir through the corned beef and crisp it up."
+    ],
+    "ingredients": [
+      {
+        "name": "Corned beef",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/036-corned-beef-hash.jpg"
+  },
+  {
+    "name": "Sausage and Bean Casserole",
+    "summary": "A hearty one-pot of sausages and beans.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 35,
+    "tags": [
+      "Dinner",
+      "British",
+      "Batch",
+      "Family"
+    ],
+    "steps": [
+      "Brown the sausages and set aside.",
+      "Soften the onion, then add beans and tomatoes.",
+      "Return the sausages and simmer until thick."
+    ],
+    "ingredients": [
+      {
+        "name": "Sausages",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "Beans",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/037-sausage-and-bean-casserole.jpg"
+  },
+  {
+    "name": "Cheese and Onion Toastie",
+    "summary": "A gooey toasted sandwich with sweet onion.",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 6,
+    "tags": [
+      "Lunch",
+      "Quick",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Butter the outsides of the bread.",
+      "Fill with cheese and thinly sliced onion.",
+      "Toast in a pan until golden and melting."
+    ],
+    "ingredients": [
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 60,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/038-cheese-and-onion-toastie.jpg"
+  },
+  {
+    "name": "Scrambled Eggs on Toast",
+    "summary": "Creamy scrambled eggs piled on buttered toast.",
+    "servings": 1,
+    "prepMinutes": 2,
+    "cookMinutes": 5,
+    "tags": [
+      "Breakfast",
+      "Quick",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Beat the eggs with a pinch of salt.",
+      "Stir gently in a buttered pan until just set.",
+      "Pile onto hot buttered toast."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/039-scrambled-eggs-on-toast.jpg"
+  },
+  {
+    "name": "Chicken Curry",
+    "summary": "A mild, comforting weeknight chicken curry.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Curry",
+      "Family",
+      "Indian"
+    ],
+    "steps": [
+      "Soften the onion and garlic in a little oil.",
+      "Stir in the curry powder, then add the chicken.",
+      "Add tomatoes and simmer until the chicken is cooked through."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Curry powder",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/040-chicken-curry.jpg"
+  },
+  {
+    "name": "Chickpea Curry",
+    "summary": "A hearty, budget-friendly vegan curry.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Dinner",
+      "Curry",
+      "Vegetarian",
+      "Healthy",
+      "Indian"
+    ],
+    "steps": [
+      "Fry the onion and garlic until soft.",
+      "Add the curry powder and chickpeas.",
+      "Pour in tomatoes and simmer until thick."
+    ],
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Curry powder",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/041-chickpea-curry.jpg"
+  },
+  {
+    "name": "Egg Curry",
+    "summary": "Boiled eggs in a spiced tomato sauce.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "tags": [
+      "Dinner",
+      "Curry",
+      "Vegetarian",
+      "Indian"
+    ],
+    "steps": [
+      "Hard-boil the eggs and halve them.",
+      "Make a sauce from onion, tomatoes and curry powder.",
+      "Add the eggs and warm through."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Curry powder",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/042-egg-curry.jpg"
+  },
+  {
+    "name": "Dhal",
+    "summary": "Soft spiced lentils, great on their own or with rice.",
+    "servings": 4,
+    "prepMinutes": 5,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Curry",
+      "Vegetarian",
+      "Batch",
+      "Healthy",
+      "Indian"
+    ],
+    "steps": [
+      "Soften the onion and garlic.",
+      "Stir in the curry powder and lentils.",
+      "Add water and simmer until the lentils collapse."
+    ],
+    "ingredients": [
+      {
+        "name": "Red lentils",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Curry powder",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/043-dhal.jpg"
+  },
+  {
+    "name": "Vegetable Curry",
+    "summary": "A colourful curry to use up the veg drawer.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 25,
+    "tags": [
+      "Dinner",
+      "Curry",
+      "Vegetarian",
+      "Healthy",
+      "Indian"
+    ],
+    "steps": [
+      "Fry the curry powder briefly to wake it up.",
+      "Add potato, carrot and peas.",
+      "Pour in tomatoes and simmer until tender."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peas",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Curry powder",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/044-vegetable-curry.jpg"
+  },
+  {
+    "name": "Tuna Pasta Bake",
+    "summary": "Creamy, cheesy pasta bake from the storecupboard.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Dinner",
+      "Batch",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Cook the pasta until just tender.",
+      "Stir through tuna and sweetcorn.",
+      "Top with cheese and bake until golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Tuna",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Sweetcorn",
+        "quantity": 100,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/045-tuna-pasta-bake.jpg"
+  },
+  {
+    "name": "Chicken Pasta Bake",
+    "summary": "Tender chicken and pasta in a cheesy tomato sauce.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Batch",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Cook the pasta and brown the chicken.",
+      "Combine with a tomato sauce.",
+      "Top with cheese and bake until bubbling."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Chicken",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/046-chicken-pasta-bake.jpg"
+  },
+  {
+    "name": "Spaghetti Bolognese",
+    "summary": "The classic rich beef and tomato pasta.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 40,
+    "tags": [
+      "Dinner",
+      "Batch",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Brown the beef mince with onion.",
+      "Add tomatoes and simmer until rich.",
+      "Serve over cooked pasta."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Beef mince",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/047-spaghetti-bolognese.jpg"
+  },
+  {
+    "name": "Lasagne",
+    "summary": "Layers of beef ragu, pasta and melted cheese.",
+    "servings": 6,
+    "prepMinutes": 25,
+    "cookMinutes": 45,
+    "tags": [
+      "Dinner",
+      "Batch",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Make a beef and tomato ragu.",
+      "Layer with pasta sheets and cheese.",
+      "Bake until golden and bubbling."
+    ],
+    "ingredients": [
+      {
+        "name": "Beef mince",
+        "quantity": 500,
+        "unit": "gram"
+      },
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/048-lasagne.jpg"
+  },
+  {
+    "name": "Vegetable Pasta Bake",
+    "summary": "A veg-packed cheesy pasta bake.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Batch",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Cook the pasta and peppers.",
+      "Mix with a tomato sauce.",
+      "Top with cheese and bake."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/049-vegetable-pasta-bake.jpg"
+  },
+  {
+    "name": "Victoria Sponge",
+    "summary": "A classic light sponge for afternoon tea.",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 25,
+    "tags": [
+      "Dessert",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Cream the butter and sugar, then beat in the eggs.",
+      "Fold in the flour.",
+      "Bake in two tins until golden and springy."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 200,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/050-victoria-sponge.jpg"
+  },
+  {
+    "name": "Chocolate Brownies",
+    "summary": "Fudgy squares with a crackly top.",
+    "servings": 9,
+    "prepMinutes": 15,
+    "cookMinutes": 25,
+    "tags": [
+      "Dessert",
+      "Vegetarian",
+      "Family"
+    ],
+    "steps": [
+      "Melt the chocolate with the butter.",
+      "Beat in the sugar and eggs, then fold in the flour.",
+      "Bake until just set with a soft middle."
+    ],
+    "ingredients": [
+      {
+        "name": "Chocolate",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Flour",
+        "quantity": 100,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/051-chocolate-brownies.jpg"
+  },
+  {
+    "name": "Flapjacks",
+    "summary": "Chewy oat bars sweetened with honey.",
+    "servings": 12,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Dessert",
+      "Snack",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Melt the butter with the honey.",
+      "Stir in the oats until coated.",
+      "Press into a tin and bake until golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Oats",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 125,
+        "unit": "gram"
+      },
+      {
+        "name": "Honey",
+        "quantity": 3,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/052-flapjacks.jpg"
+  },
+  {
+    "name": "Rice Pudding",
+    "summary": "Slow-baked creamy rice pudding.",
+    "servings": 4,
+    "prepMinutes": 5,
+    "cookMinutes": 90,
+    "tags": [
+      "Dessert",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Stir the rice, milk and sugar together.",
+      "Pour into a dish.",
+      "Bake low and slow until thick and creamy."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 600,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/053-rice-pudding.jpg"
+  },
+  {
+    "name": "Banana Bread",
+    "summary": "Moist loaf that uses up ripe bananas.",
+    "servings": 8,
+    "prepMinutes": 15,
+    "cookMinutes": 50,
+    "tags": [
+      "Dessert",
+      "Vegetarian",
+      "Family"
+    ],
+    "steps": [
+      "Mash the bananas and beat in butter, sugar and eggs.",
+      "Fold in the flour.",
+      "Bake in a loaf tin until a skewer comes out clean."
+    ],
+    "ingredients": [
+      {
+        "name": "Bananas",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Flour",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Butter",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 150,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/054-banana-bread.jpg"
+  },
+  {
+    "name": "Apple Crumble",
+    "summary": "Soft spiced apples under a crunchy oat topping.",
+    "servings": 6,
+    "prepMinutes": 15,
+    "cookMinutes": 35,
+    "tags": [
+      "Dessert",
+      "Vegetarian",
+      "British"
+    ],
+    "steps": [
+      "Stew the apples with a little sugar.",
+      "Rub the flour, butter, oats and sugar into a crumble.",
+      "Scatter over the apples and bake until golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Apples",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Flour",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Oats",
+        "quantity": 50,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/055-apple-crumble.jpg"
+  },
+  {
+    "name": "Chilli con Carne",
+    "summary": "A spiced beef and bean chilli, great with rice.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 40,
+    "tags": [
+      "Dinner",
+      "Batch",
+      "Family"
+    ],
+    "steps": [
+      "Brown the beef mince with onion.",
+      "Add beans and tomatoes with a little chilli.",
+      "Simmer until thick and rich."
+    ],
+    "ingredients": [
+      {
+        "name": "Beef mince",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Beans",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/056-chilli-con-carne.jpg"
+  },
+  {
+    "name": "Prawn Stir-Fry",
+    "summary": "Quick garlicky prawns with peppers and soy.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 8,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Healthy"
+    ],
+    "steps": [
+      "Fry the garlic and peppers in a hot pan.",
+      "Add the prawns and cook until pink.",
+      "Splash in soy sauce and toss."
+    ],
+    "ingredients": [
+      {
+        "name": "Prawns",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/057-prawn-stir-fry.jpg"
+  },
+  {
+    "name": "Mushroom Omelette",
+    "summary": "A savoury omelette with sauteed mushrooms.",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 6,
+    "tags": [
+      "Breakfast",
+      "Quick",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Fry the mushrooms in butter until golden.",
+      "Pour over the beaten eggs.",
+      "Add cheese, fold and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Mushrooms",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 40,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/058-mushroom-omelette.jpg"
+  },
+  {
+    "name": "Mushroom Risotto",
+    "summary": "Creamy baked-style risotto with mushrooms.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Italian"
+    ],
+    "steps": [
+      "Soften the onion and mushrooms.",
+      "Stir in the rice, then add stock a ladle at a time.",
+      "Cook until creamy and tender."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Mushrooms",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/059-mushroom-risotto.jpg"
+  },
+  {
+    "name": "Minestrone Soup",
+    "summary": "A chunky Italian vegetable and pasta soup.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "Batch",
+      "Healthy",
+      "Italian"
+    ],
+    "steps": [
+      "Soften the onion and carrot.",
+      "Add tomatoes, beans and stock.",
+      "Stir in the pasta and simmer until tender."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Beans",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/060-minestrone-soup.jpg"
+  },
+  {
+    "name": "Baked Salmon",
+    "summary": "Simple oven-baked salmon with lemon.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 18,
+    "tags": [
+      "Dinner",
+      "Quick",
+      "Healthy"
+    ],
+    "steps": [
+      "Place the salmon on a lined tray.",
+      "Drizzle with olive oil and squeeze over lemon.",
+      "Bake until just cooked through."
+    ],
+    "ingredients": [
+      {
+        "name": "Salmon",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/061-baked-salmon.jpg"
+  },
+  {
+    "name": "Fishcakes",
+    "summary": "Golden cakes of fish and mashed potato.",
+    "servings": 3,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "tags": [
+      "Dinner"
+    ],
+    "steps": [
+      "Mash the potato and flake in the cooked fish.",
+      "Shape into cakes and coat in beaten egg.",
+      "Fry until crisp and golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Fish",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/062-fishcakes.jpg"
+  },
+  {
+    "name": "Spanish Omelette",
+    "summary": "A thick potato and onion tortilla.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Lunch",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften sliced potato and onion in oil.",
+      "Add the beaten eggs and cook low and slow.",
+      "Flip to set the other side."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/063-spanish-omelette.jpg"
+  },
+  {
+    "name": "Stuffed Peppers",
+    "summary": "Peppers baked with a cheesy rice filling.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Halve and deseed the peppers.",
+      "Fill with cooked rice and tomatoes.",
+      "Top with cheese and bake until soft."
+    ],
+    "ingredients": [
+      {
+        "name": "Peppers",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Rice",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 60,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/064-stuffed-peppers.jpg"
+  },
+  {
+    "name": "Chicken Soup",
+    "summary": "A nourishing chicken and vegetable broth.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 35,
+    "tags": [
+      "Lunch",
+      "Batch",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion and carrot.",
+      "Add the chicken and stock.",
+      "Simmer until the chicken is tender, then shred."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/065-chicken-soup.jpg"
+  },
+  {
+    "name": "Pizza Toast",
+    "summary": "Grilled cheese and tomato on toast, pizza-style.",
+    "servings": 1,
+    "prepMinutes": 5,
+    "cookMinutes": 6,
+    "tags": [
+      "Lunch",
+      "Quick",
+      "Vegetarian",
+      "Family",
+      "Italian"
+    ],
+    "steps": [
+      "Toast the bread lightly.",
+      "Top with sliced tomato and cheese.",
+      "Grill until the cheese bubbles."
+    ],
+    "ingredients": [
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 60,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/066-pizza-toast.jpg"
+  },
+  {
+    "name": "Bacon and Egg Muffin",
+    "summary": "A homemade breakfast muffin with bacon and egg.",
+    "servings": 1,
+    "prepMinutes": 3,
+    "cookMinutes": 8,
+    "tags": [
+      "Breakfast",
+      "Quick"
+    ],
+    "steps": [
+      "Fry the bacon until crisp.",
+      "Fry an egg to your liking.",
+      "Layer the bacon and egg in toasted bread."
+    ],
+    "ingredients": [
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Bacon",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/067-bacon-and-egg-muffin.jpg"
+  },
+  {
+    "name": "Porridge",
+    "summary": "Warm, creamy oats to start the day.",
+    "servings": 1,
+    "prepMinutes": 2,
+    "cookMinutes": 6,
+    "tags": [
+      "Breakfast",
+      "Vegetarian",
+      "Quick",
+      "Healthy"
+    ],
+    "steps": [
+      "Combine the oats and milk in a pan.",
+      "Stir over gentle heat until thick.",
+      "Drizzle with honey to serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Oats",
+        "quantity": 50,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 300,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/068-porridge.jpg"
+  },
+  {
+    "name": "Fruit Salad",
+    "summary": "A fresh bowl of chopped seasonal fruit.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "tags": [
+      "Breakfast",
+      "Dessert",
+      "Vegetarian",
+      "No-cook",
+      "Healthy"
+    ],
+    "steps": [
+      "Chop the apples and oranges.",
+      "Slice the banana.",
+      "Toss together with the berries."
+    ],
+    "ingredients": [
+      {
+        "name": "Apples",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Bananas",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Oranges",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Berries",
+        "quantity": 100,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/069-fruit-salad.jpg"
+  },
+  {
+    "name": "Scrambled Tofu",
+    "summary": "A plant-based scramble with peppers and onion.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 10,
+    "tags": [
+      "Breakfast",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Crumble the tofu into a hot pan.",
+      "Add chopped peppers and onion.",
+      "Fry until golden and season well."
+    ],
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/070-scrambled-tofu.jpg"
+  },
+  {
+    "name": "Fish Finger Sandwich",
+    "summary": "A crispy fish finger butty.",
+    "servings": 1,
+    "prepMinutes": 2,
+    "cookMinutes": 12,
+    "tags": [
+      "Lunch",
+      "Quick"
+    ],
+    "steps": [
+      "Bake the fish until crisp.",
+      "Butter the bread.",
+      "Fill with the fish and a little mayonnaise."
+    ],
+    "ingredients": [
+      {
+        "name": "Fish",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Bread",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Mayonnaise",
+        "quantity": 1,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/071-fish-finger-sandwich.jpg"
+  },
+  {
+    "name": "Vegetable Lasagne",
+    "summary": "Layers of pasta, veg and cheese in tomato sauce.",
+    "servings": 6,
+    "prepMinutes": 25,
+    "cookMinutes": 45,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Italian",
+      "Family",
+      "Healthy",
+      "Batch"
+    ],
+    "steps": [
+      "Soften the peppers and spinach in a tomato sauce.",
+      "Layer with pasta sheets and cheese.",
+      "Bake until golden and bubbling."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Spinach",
+        "quantity": 100,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/072-vegetable-lasagne.jpg"
+  },
+  {
+    "name": "Chicken Lasagne",
+    "summary": "A creamy chicken twist on the classic.",
+    "servings": 6,
+    "prepMinutes": 25,
+    "cookMinutes": 45,
+    "tags": [
+      "Dinner",
+      "Italian",
+      "Family",
+      "Batch"
+    ],
+    "steps": [
+      "Cook the chicken in a tomato sauce.",
+      "Layer with pasta sheets and cheese.",
+      "Bake until golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Chicken",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/073-chicken-lasagne.jpg"
+  },
+  {
+    "name": "Spinach and Cheese Lasagne",
+    "summary": "A vegetarian lasagne rich with spinach.",
+    "servings": 6,
+    "prepMinutes": 25,
+    "cookMinutes": 45,
+    "tags": [
+      "Dinner",
+      "Vegetarian",
+      "Italian",
+      "Family"
+    ],
+    "steps": [
+      "Wilt the spinach and mix with cheese.",
+      "Layer with pasta and tomato sauce.",
+      "Bake until set and golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Spinach",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/074-spinach-and-cheese-lasagne.jpg"
+  },
+  {
+    "name": "Greek Chicken",
+    "summary": "Lemon and garlic marinated roast chicken.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Dinner",
+      "Greek",
+      "Healthy"
+    ],
+    "steps": [
+      "Marinate the chicken in lemon, garlic and olive oil.",
+      "Roast until golden.",
+      "Rest and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": 500,
+        "unit": "gram"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/075-greek-chicken.jpg"
+  },
+  {
+    "name": "Tzatziki (Yoghurt & Cucumber Dip)",
+    "summary": "Cool yoghurt dip with cucumber and garlic.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "tags": [
+      "Snack",
+      "Greek",
+      "Vegetarian",
+      "Healthy",
+      "No-cook"
+    ],
+    "steps": [
+      "Grate the cucumber and squeeze out the water.",
+      "Stir into the yoghurt with garlic.",
+      "Chill before serving."
+    ],
+    "ingredients": [
+      {
+        "name": "Yoghurt",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/076-tzatziki-yoghurt-cucumber-dip.jpg"
+  },
+  {
+    "name": "Greek Lemon Potatoes",
+    "summary": "Soft roast potatoes with lemon and garlic.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 45,
+    "tags": [
+      "Side",
+      "Greek",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Cut the potatoes into wedges.",
+      "Toss with lemon, garlic and olive oil.",
+      "Roast until tender and golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 3,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/077-greek-lemon-potatoes.jpg"
+  },
+  {
+    "name": "Menemen (Turkish Scrambled Eggs)",
+    "summary": "Turkish scrambled eggs with peppers and tomato.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 12,
+    "tags": [
+      "Breakfast",
+      "Turkish",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion and peppers.",
+      "Add tomatoes and cook down.",
+      "Stir in the eggs until just set."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/078-menemen-turkish-scrambled-eggs.jpg"
+  },
+  {
+    "name": "Turkish Eggs",
+    "summary": "Poached eggs over garlicky yoghurt with butter.",
+    "servings": 2,
+    "prepMinutes": 5,
+    "cookMinutes": 8,
+    "tags": [
+      "Breakfast",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Spread garlicky yoghurt on plates.",
+      "Poach the eggs and sit them on top.",
+      "Drizzle with melted butter."
+    ],
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Yoghurt",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/079-turkish-eggs.jpg"
+  },
+  {
+    "name": "Turkish Lentil Soup",
+    "summary": "A smooth, warming red lentil soup.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Lunch",
+      "Turkish",
+      "Vegetarian",
+      "Healthy",
+      "Batch"
+    ],
+    "steps": [
+      "Soften the onion and carrot.",
+      "Add lentils and stock.",
+      "Simmer until soft and blend."
+    ],
+    "ingredients": [
+      {
+        "name": "Red lentils",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 1,
+        "unit": "liter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/080-turkish-lentil-soup.jpg"
+  },
+  {
+    "name": "Turkish Stuffed Peppers",
+    "summary": "Peppers filled with spiced rice.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 40,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Fry the onion and rice briefly.",
+      "Stuff the peppers with the rice and tomato.",
+      "Bake until the peppers are soft."
+    ],
+    "ingredients": [
+      {
+        "name": "Peppers",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "Rice",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 200,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/081-turkish-stuffed-peppers.jpg"
+  },
+  {
+    "name": "Turkish Köfte (Meatballs)",
+    "summary": "Spiced minced meatballs, grilled or fried.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 15,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Family"
+    ],
+    "steps": [
+      "Mix the mince with grated onion, garlic and a little bread.",
+      "Bind with egg and shape into small ovals.",
+      "Fry or grill until browned and cooked through."
+    ],
+    "ingredients": [
+      {
+        "name": "Beef mince",
+        "quantity": 500,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Bread",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/082-turkish-kofte-meatballs.jpg"
+  },
+  {
+    "name": "Karnıyarık (Stuffed Aubergines)",
+    "summary": "Aubergines stuffed with spiced mince.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 40,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Family"
+    ],
+    "steps": [
+      "Fry the aubergines until soft, then split.",
+      "Cook the mince with onion and tomato.",
+      "Stuff the aubergines and bake."
+    ],
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Beef mince",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/083-karnyark-stuffed-aubergines.jpg"
+  },
+  {
+    "name": "İmam Bayıldı (Braised Aubergines)",
+    "summary": "Silky aubergines braised with onion and tomato in olive oil.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 40,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion, garlic and tomato in plenty of olive oil.",
+      "Split the fried aubergines and fill with the mixture.",
+      "Braise gently until meltingly soft."
+    ],
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Olive oil",
+        "quantity": 4,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/084-imam-bayld-braised-aubergines.jpg"
+  },
+  {
+    "name": "Şakşuka (Fried Aubergine & Peppers)",
+    "summary": "Fried aubergine and peppers in a garlicky tomato sauce.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 25,
+    "tags": [
+      "Side",
+      "Turkish",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Fry the aubergine and peppers until golden.",
+      "Make a quick garlic and tomato sauce.",
+      "Combine and serve warm or cold."
+    ],
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/085-saksuka-fried-aubergine-peppers.jpg"
+  },
+  {
+    "name": "Ezogelin Soup (Red Lentil Soup)",
+    "summary": "A comforting red lentil, rice and tomato soup.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "tags": [
+      "Lunch",
+      "Turkish",
+      "Vegetarian",
+      "Healthy",
+      "Batch"
+    ],
+    "steps": [
+      "Soften the onion.",
+      "Add lentils, rice, tomato and water.",
+      "Simmer until everything is soft, then season."
+    ],
+    "ingredients": [
+      {
+        "name": "Red lentils",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Rice",
+        "quantity": 50,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/086-ezogelin-soup-red-lentil-soup.jpg"
+  },
+  {
+    "name": "Bulgur Pilavı (Bulgur Pilaf)",
+    "summary": "Fluffy bulgur pilaf with tomato and pepper.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "tags": [
+      "Side",
+      "Turkish",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Soften the onion and pepper.",
+      "Stir in the bulgur and tomato.",
+      "Add water and steam until tender."
+    ],
+    "ingredients": [
+      {
+        "name": "Bulgur",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/087-bulgur-pilav-bulgur-pilaf.jpg"
+  },
+  {
+    "name": "Lahmacun (Turkish Flatbread)",
+    "summary": "Thin Turkish flatbread with spiced mince topping.",
+    "servings": 4,
+    "prepMinutes": 25,
+    "cookMinutes": 12,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Family"
+    ],
+    "steps": [
+      "Make a simple flour dough and roll it thin.",
+      "Spread with minced lamb, onion and tomato.",
+      "Bake very hot until crisp."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Lamb mince",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/088-lahmacun-turkish-flatbread.jpg"
+  },
+  {
+    "name": "Cacık (Yoghurt & Cucumber Dip)",
+    "summary": "Cooling yoghurt with cucumber and garlic.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "tags": [
+      "Snack",
+      "Turkish",
+      "Vegetarian",
+      "Healthy",
+      "No-cook"
+    ],
+    "steps": [
+      "Grate the cucumber and drain.",
+      "Stir into the yoghurt with garlic.",
+      "Chill and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Yoghurt",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/089-cack-yoghurt-cucumber-dip.jpg"
+  },
+  {
+    "name": "Sütlaç (Rice Pudding)",
+    "summary": "Turkish baked rice pudding with a golden top.",
+    "servings": 4,
+    "prepMinutes": 5,
+    "cookMinutes": 60,
+    "tags": [
+      "Dessert",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Simmer the rice in milk until soft.",
+      "Sweeten with sugar and pour into dishes.",
+      "Bake until the tops colour."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 700,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 3,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/090-sutlac-rice-pudding.jpg"
+  },
+  {
+    "name": "Pide (Turkish Cheese Flatbread)",
+    "summary": "Boat-shaped Turkish flatbread with cheese.",
+    "servings": 2,
+    "prepMinutes": 25,
+    "cookMinutes": 15,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Make a soft flour dough and shape into boats.",
+      "Fill with cheese and crack in an egg.",
+      "Bake until puffed and golden."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Cheese",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/091-pide-turkish-cheese-flatbread.jpg"
+  },
+  {
+    "name": "Revani (Semolina Cake)",
+    "summary": "Semolina sponge soaked in sweet syrup.",
+    "servings": 8,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "Dessert",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Beat the eggs, sugar and yoghurt, then fold in the flour.",
+      "Bake until golden.",
+      "Soak with a warm sugar syrup."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Yoghurt",
+        "quantity": 150,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/092-revani-semolina-cake.jpg"
+  },
+  {
+    "name": "Şekerpare (Semolina Cookies)",
+    "summary": "Soft semolina cookies in syrup.",
+    "servings": 10,
+    "prepMinutes": 20,
+    "cookMinutes": 20,
+    "tags": [
+      "Dessert",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Rub the butter into flour with sugar and egg.",
+      "Shape into small domes and bake.",
+      "Pour over cooled syrup to soak."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 125,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/093-sekerpare-semolina-cookies.jpg"
+  },
+  {
+    "name": "İrmik Helvası (Semolina Halva)",
+    "summary": "Toasted semolina halva with milk and sugar.",
+    "servings": 6,
+    "prepMinutes": 5,
+    "cookMinutes": 20,
+    "tags": [
+      "Dessert",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Toast the semolina in butter until golden.",
+      "Stir in warm milk and sugar.",
+      "Cook until thick, then rest and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Flour",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Milk",
+        "quantity": 400,
+        "unit": "milliliter"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/094-irmik-helvas-semolina-halva.jpg"
+  },
+  {
+    "name": "Kazandibi (Caramel Milk Pudding)",
+    "summary": "Caramel-bottomed milk pudding.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Dessert",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Thicken the milk with a little flour and sugar.",
+      "Pour into a pan and set.",
+      "Lightly caramelise the base before serving."
+    ],
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": 700,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 120,
+        "unit": "gram"
+      },
+      {
+        "name": "Flour",
+        "quantity": 40,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/095-kazandibi-caramel-milk-pudding.jpg"
+  },
+  {
+    "name": "Çoban Salatası (Shepherd's Salad)",
+    "summary": "Fresh shepherd's salad of chopped vegetables.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "tags": [
+      "Salad",
+      "Turkish",
+      "Vegetarian",
+      "Healthy",
+      "No-cook"
+    ],
+    "steps": [
+      "Finely chop the tomatoes, cucumber and onion.",
+      "Add chopped pepper.",
+      "Dress with olive oil and lemon."
+    ],
+    "ingredients": [
+      {
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/096-coban-salatas-shepherd-s-salad.jpg"
+  },
+  {
+    "name": "Mercimek Köftesi (Red Lentil Patties)",
+    "summary": "Red lentil and bulgur patties.",
+    "servings": 6,
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "tags": [
+      "Snack",
+      "Turkish",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Cook the lentils and stir in the bulgur to swell.",
+      "Mix with softened onion.",
+      "Shape into small patties and chill."
+    ],
+    "ingredients": [
+      {
+        "name": "Red lentils",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Bulgur",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/097-mercimek-koftesi-red-lentil-patties.jpg"
+  },
+  {
+    "name": "Kuru Fasulye (White Bean Stew)",
+    "summary": "Turkish white bean stew in tomato sauce.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 40,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Vegetarian",
+      "Healthy",
+      "Batch"
+    ],
+    "steps": [
+      "Soften the onion.",
+      "Add beans and tomatoes.",
+      "Simmer until thick and serve with rice."
+    ],
+    "ingredients": [
+      {
+        "name": "Beans",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": 400,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/098-kuru-fasulye-white-bean-stew.jpg"
+  },
+  {
+    "name": "Yayla Çorbası (Yoghurt Soup)",
+    "summary": "Creamy yoghurt and rice soup.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Lunch",
+      "Turkish",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "steps": [
+      "Simmer the rice until soft.",
+      "Temper the yoghurt with egg and stir in.",
+      "Warm gently without boiling."
+    ],
+    "ingredients": [
+      {
+        "name": "Yoghurt",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Rice",
+        "quantity": 80,
+        "unit": "gram"
+      },
+      {
+        "name": "Eggs",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/099-yayla-corbas-yoghurt-soup.jpg"
+  },
+  {
+    "name": "Tavuk Şiş (Chicken Skewers)",
+    "summary": "Yoghurt-marinated chicken skewers.",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "tags": [
+      "Dinner",
+      "Turkish",
+      "Healthy"
+    ],
+    "steps": [
+      "Marinate the chicken in yoghurt and garlic.",
+      "Thread onto skewers with peppers.",
+      "Grill until charred and cooked through."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": 500,
+        "unit": "gram"
+      },
+      {
+        "name": "Yoghurt",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peppers",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/100-tavuk-sis-chicken-skewers.jpg"
+  },
+  {
+    "name": "Turkish Pilav (Rice Pilaf)",
+    "summary": "Buttery rice pilaf, a staple side.",
+    "servings": 4,
+    "prepMinutes": 5,
+    "cookMinutes": 20,
+    "tags": [
+      "Side",
+      "Turkish",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Rinse the rice well.",
+      "Toast briefly in butter.",
+      "Add water and steam until fluffy."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Butter",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/101-turkish-pilav-rice-pilaf.jpg"
+  },
+  {
+    "name": "Pad Thai",
+    "summary": "Stir-fried rice noodles with egg, peanuts and tamarind.",
+    "servings": 2,
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "tags": [
+      "Thai",
+      "Dinner",
+      "Quick"
+    ],
+    "steps": [
+      "Soak the rice noodles until pliable, then drain.",
+      "Stir-fry prawns and garlic in oil until pink.",
+      "Push aside, scramble the egg, then add noodles.",
+      "Toss with fish sauce, tamarind and sugar.",
+      "Finish with beansprouts, peanuts and lime."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice noodles",
+        "quantity": 200,
+        "unit": "gram"
+      },
+      {
+        "name": "Prawns",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Egg",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Beansprouts",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Peanuts",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Fish sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Tamarind paste",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Lime",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/102-pad-thai.jpg"
+  },
+  {
+    "name": "Thai Green Curry",
+    "summary": "Fragrant coconut curry with chicken and vegetables.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "tags": [
+      "Thai",
+      "Dinner",
+      "Family"
+    ],
+    "steps": [
+      "Fry the green curry paste in a little oil until fragrant.",
+      "Pour in coconut milk and bring to a simmer.",
+      "Add chicken and cook through.",
+      "Add vegetables and simmer until tender.",
+      "Season with fish sauce and serve with rice."
+    ],
+    "ingredients": [
+      {
+        "name": "Green curry paste",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Coconut milk",
+        "quantity": 400,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Chicken breast",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Aubergine",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Green beans",
+        "quantity": 100,
+        "unit": "gram"
+      },
+      {
+        "name": "Fish sauce",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Rice",
+        "quantity": 250,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/103-thai-green-curry.jpg"
+  },
+  {
+    "name": "Tom Yum Soup",
+    "summary": "Hot and sour prawn soup with lemongrass and lime.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "tags": [
+      "Thai",
+      "Soup",
+      "Healthy"
+    ],
+    "steps": [
+      "Simmer stock with lemongrass, lime leaves and galangal.",
+      "Add mushrooms and cook briefly.",
+      "Add prawns and cook until pink.",
+      "Stir in fish sauce, lime juice and chilli.",
+      "Scatter with coriander and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken stock",
+        "quantity": 1,
+        "unit": "liter"
+      },
+      {
+        "name": "Prawns",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Mushrooms",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Lemongrass",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Lime",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Fish sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Chilli",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Coriander",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/104-tom-yum-soup.jpg"
+  },
+  {
+    "name": "Tom Kha Gai",
+    "summary": "Creamy coconut chicken soup with galangal and lime.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "tags": [
+      "Thai",
+      "Soup",
+      "Family"
+    ],
+    "steps": [
+      "Warm coconut milk with stock, lemongrass and galangal.",
+      "Add chicken and simmer until cooked.",
+      "Add mushrooms and cook until tender.",
+      "Season with fish sauce and lime juice.",
+      "Garnish with coriander."
+    ],
+    "ingredients": [
+      {
+        "name": "Coconut milk",
+        "quantity": 400,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Chicken stock",
+        "quantity": 500,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Chicken breast",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Mushrooms",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Lemongrass",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Lime",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Fish sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Coriander",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/105-tom-kha-gai.jpg"
+  },
+  {
+    "name": "Thai Basil Chicken (Pad Krapow)",
+    "summary": "Spicy minced chicken stir-fry with holy basil.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "tags": [
+      "Thai",
+      "Dinner",
+      "Quick"
+    ],
+    "steps": [
+      "Fry garlic and chilli in oil until fragrant.",
+      "Add minced chicken and stir-fry until browned.",
+      "Season with soy sauce, fish sauce and sugar.",
+      "Toss through a big handful of basil.",
+      "Serve over rice with a fried egg."
+    ],
+    "ingredients": [
+      {
+        "name": "Chicken mince",
+        "quantity": 400,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Chilli",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Basil",
+        "quantity": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Fish sauce",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Sugar",
+        "quantity": 1,
+        "unit": "teaspoon"
+      },
+      {
+        "name": "Rice",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Egg",
+        "quantity": 2,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/106-thai-basil-chicken-pad-krapow.jpg"
+  },
+  {
+    "name": "Massaman Curry",
+    "summary": "Mild, rich beef curry with potato and peanuts.",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 90,
+    "tags": [
+      "Thai",
+      "Dinner",
+      "Batch"
+    ],
+    "steps": [
+      "Fry the massaman paste in oil until fragrant.",
+      "Add beef and brown all over.",
+      "Pour in coconut milk and simmer gently.",
+      "Add potatoes and cook until tender.",
+      "Stir in peanuts and tamarind, then serve with rice."
+    ],
+    "ingredients": [
+      {
+        "name": "Massaman curry paste",
+        "quantity": 3,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Beef",
+        "quantity": 600,
+        "unit": "gram"
+      },
+      {
+        "name": "Coconut milk",
+        "quantity": 400,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Potato",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Peanuts",
+        "quantity": 3,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Tamarind paste",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Rice",
+        "quantity": 300,
+        "unit": "gram"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/107-massaman-curry.jpg"
+  },
+  {
+    "name": "Pad See Ew",
+    "summary": "Wide rice noodles stir-fried with soy and greens.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "tags": [
+      "Thai",
+      "Dinner",
+      "Quick"
+    ],
+    "steps": [
+      "Fry garlic in oil, then add chicken and cook through.",
+      "Push aside and scramble the egg.",
+      "Add noodles and greens.",
+      "Toss with dark and light soy sauce.",
+      "Stir-fry until lightly charred and serve."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice noodles",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Chicken breast",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Egg",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Broccoli",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/108-pad-see-ew.jpg"
+  },
+  {
+    "name": "Drunken Noodles (Pad Kee Mao)",
+    "summary": "Spicy stir-fried noodles with basil and chilli.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "tags": [
+      "Thai",
+      "Dinner",
+      "Quick"
+    ],
+    "steps": [
+      "Fry garlic and chilli in oil.",
+      "Add chicken and stir-fry until cooked.",
+      "Add noodles, peppers and soy sauce.",
+      "Toss through basil leaves.",
+      "Serve hot."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice noodles",
+        "quantity": 250,
+        "unit": "gram"
+      },
+      {
+        "name": "Chicken breast",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Bell pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "Chilli",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Basil",
+        "quantity": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 2,
+        "unit": "tablespoon"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/109-drunken-noodles-pad-kee-mao.jpg"
+  },
+  {
+    "name": "Thai Fried Rice",
+    "summary": "Quick fried rice with prawns, egg and peas.",
+    "servings": 2,
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "tags": [
+      "Thai",
+      "Lunch",
+      "Quick"
+    ],
+    "steps": [
+      "Fry garlic in oil, then add prawns until pink.",
+      "Push aside and scramble the egg.",
+      "Add cold rice and peas.",
+      "Season with fish sauce and soy sauce.",
+      "Finish with spring onion and lime."
+    ],
+    "ingredients": [
+      {
+        "name": "Rice",
+        "quantity": 300,
+        "unit": "gram"
+      },
+      {
+        "name": "Prawns",
+        "quantity": 150,
+        "unit": "gram"
+      },
+      {
+        "name": "Egg",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Peas",
+        "quantity": 80,
+        "unit": "gram"
+      },
+      {
+        "name": "Garlic",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "Fish sauce",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Soy sauce",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Lime",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/110-thai-fried-rice.jpg"
+  },
+  {
+    "name": "Thai Pumpkin Soup",
+    "summary": "Silky coconut and pumpkin soup with a kick.",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "tags": [
+      "Thai",
+      "Soup",
+      "Vegetarian"
+    ],
+    "steps": [
+      "Fry curry paste in oil until fragrant.",
+      "Add pumpkin and stir to coat.",
+      "Pour in stock and coconut milk.",
+      "Simmer until the pumpkin is soft.",
+      "Blend until smooth and season."
+    ],
+    "ingredients": [
+      {
+        "name": "Pumpkin",
+        "quantity": 700,
+        "unit": "gram"
+      },
+      {
+        "name": "Coconut milk",
+        "quantity": 400,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Vegetable stock",
+        "quantity": 500,
+        "unit": "milliliter"
+      },
+      {
+        "name": "Red curry paste",
+        "quantity": 1,
+        "unit": "tablespoon"
+      },
+      {
+        "name": "Onion",
+        "quantity": 1,
+        "unit": "piece"
+      }
+    ],
+    "imageURL": "https://jgokrdcduiqdxcnsbcdb.supabase.co/storage/v1/object/public/recipes/111-thai-pumpkin-soup.jpg"
+  }
+]
